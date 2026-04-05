@@ -1,4 +1,4 @@
 export const environment = {
     serverUrl: "",
-    mapStyleLink: "https://api.maptiler.com/maps/004415e6-94ac-4be9-a387-3ce804327c5c/style.json?key=HkmuRBzAzm460CdbcJSy"
+    mapStyleLink: "https://api.maptiler.com/maps/019d5cc0-8cbd-764a-a14b-a020738c6fde/style.json?key=HkmuRBzAzm460CdbcJSy"
 }
