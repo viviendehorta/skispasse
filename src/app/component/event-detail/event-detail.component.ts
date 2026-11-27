@@ -19,8 +19,6 @@ import {VideoPlayerComponent} from "./video-player/video-player.component";
     providers: []
 })
 export class EventDetailComponent implements OnInit {
-    eventDetail: EventDetail;
-    categoryLabel: string;
     categoryValues: { label: string, value: string | null }[] = [
         {
             label: "-",
@@ -63,6 +61,9 @@ export class EventDetailComponent implements OnInit {
             value: "EVENEMENTIEL"
         }
     ];
+    eventDetail: EventDetail;
+    categoryLabel: string;
+    formattedDate: string;
 
     constructor(
         private store: Store<MapState>
@@ -74,16 +75,8 @@ export class EventDetailComponent implements OnInit {
             filter(selectedEvent => !!selectedEvent)
         ).subscribe((eventDetail: EventDetail | null) => {
             this.eventDetail = eventDetail!;
-            this.categoryLabel = this.categoryValues.find(c => c.value === eventDetail?.categoryId)?.label || "No category"
+            this.categoryLabel = this.categoryValues.find(c => c.value === eventDetail?.categoryId)?.label || "No category";
+            this.formattedDate = `${moment(this.eventDetail.eventDate).format("DD/MM/YYYY")}`
         });
-    }
-
-    protected getEventInfoText(): string {
-        let infoText = "";
-        if (this.eventDetail.city) {
-            infoText += `À ${this.eventDetail.city}, `;
-        }
-        infoText += `${this.eventDetail.country} le ${moment(this.eventDetail.eventDate).format("DD/MM/YYYY")}`;
-        return infoText;
     }
 }
