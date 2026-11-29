@@ -1,4 +1,4 @@
-import {Component, ViewChild} from '@angular/core';
+import {Component, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {NavigationEnd, Router, RouterOutlet} from "@angular/router";
 import {Store} from "@ngrx/store";
 import {Button} from "primeng/button";
@@ -22,6 +22,7 @@ import {ToastMessageService} from "./core/service/toast-message.service";
         Toast,
         ActionsComponent,
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: [
         ToastMessageService
     ]

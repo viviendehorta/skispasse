@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from "@angular/common";
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Store} from "@ngrx/store";
 import * as moment from "moment";
 import {filter} from "rxjs";
@@ -14,6 +14,7 @@ import {VideoPlayerComponent} from "./video-player/video-player.component";
     imports: [
     VideoPlayerComponent
 ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: []
 })
 export class EventDetailComponent implements OnInit {

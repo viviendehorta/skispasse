@@ -1,4 +1,4 @@
-import {provideHttpClient} from "@angular/common/http";
+import {provideHttpClient, withXhr} from "@angular/common/http";
 import {ApplicationConfig, provideZoneChangeDetection} from "@angular/core";
 
 import {provideAnimationsAsync} from "@angular/platform-browser/animations/async";
@@ -28,7 +28,7 @@ export const appConfig: ApplicationConfig = {
                 monthNamesShort: ["jan", "fév", "mars", "avr", "mai", "juin", "juil", "août", "sept", "oct", "nov", "déc"],
             },
         }),
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideStore(),
         provideState(mapFeature),
         provideEffects([mapEffects]),

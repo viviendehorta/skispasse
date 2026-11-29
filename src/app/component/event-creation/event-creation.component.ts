@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
 import {Router} from "@angular/router";
 import {Store} from "@ngrx/store";
@@ -18,6 +18,7 @@ import {mapActions, mapFeature, MapState} from "../../core/map-store";
         Select,
         FileUpload,
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: []
 })
 export class EventCreationComponent implements OnInit {

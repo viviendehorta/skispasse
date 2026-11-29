@@ -1,5 +1,5 @@
 import {CommonModule} from "@angular/common";
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
 import {Store} from "@ngrx/store";
 import {Feature, MapBrowserEvent, View} from "ol";
@@ -22,6 +22,7 @@ import {LonLat} from "../../model/lonlat.model";
     templateUrl: "./event-map.component.html",
     selector: "sk-events-map",
     styleUrls: ["./event-map.component.scss"],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
     ]

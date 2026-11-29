@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {Store} from "@ngrx/store";
 import exportFromJSON from "export-from-json";
 import {Button} from "primeng/button";
@@ -12,6 +12,7 @@ import {EventInfo} from "../model/event-info.model";
         Button
     ],
     templateUrl: './actions.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './actions.component.scss'
 })
 export class ActionsComponent {
