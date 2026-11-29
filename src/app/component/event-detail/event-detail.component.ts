@@ -1,4 +1,4 @@
-import {CommonModule, NgOptimizedImage} from "@angular/common";
+import { NgOptimizedImage } from "@angular/common";
 import {Component, OnInit} from '@angular/core';
 import {Store} from "@ngrx/store";
 import * as moment from "moment";
@@ -12,9 +12,8 @@ import {VideoPlayerComponent} from "./video-player/video-player.component";
     styleUrls: ["./event-detail.component.scss"],
     templateUrl: "./event-detail.component.html",
     imports: [
-        CommonModule,
-        VideoPlayerComponent
-    ],
+    VideoPlayerComponent
+],
     providers: []
 })
 export class EventDetailComponent implements OnInit {
