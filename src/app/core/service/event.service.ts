@@ -1,10 +1,15 @@
-import {Injectable} from '@angular/core';
+import {HttpClient} from "@angular/common/http";
+import {inject, Service} from '@angular/core';
 import {delay, Observable, of} from "rxjs";
+import {environment} from "../../../environments/environment";
 import {EventDetail} from "../../model/event-detail.model";
 import {EventInfo} from "../../model/event-info.model";
 
-@Injectable()
+@Service()
 export class EventService {
+
+    http = inject(HttpClient);
+
     events: EventDetail[] = [
         {
             id: "1",
@@ -152,6 +157,7 @@ export class EventService {
     }
 
     listEvents(): Observable<EventDetail[]> {
+        // return this.http.get<EventDetail[]>(`${environment.serverUrl}/event/list`);
         return of(this.events);
     }
 

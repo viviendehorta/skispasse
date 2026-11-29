@@ -1,7 +1,6 @@
-import { NgOptimizedImage } from "@angular/common";
-import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
 import {Store} from "@ngrx/store";
-import * as moment from "moment";
+import moment from "moment";
 import {filter} from "rxjs";
 import {mapFeature, MapState} from "../../core/map-store";
 import {EventDetail} from "../../model/event-detail.model";
