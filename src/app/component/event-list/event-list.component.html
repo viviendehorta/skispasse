@@ -8,7 +8,9 @@
 
     <!--collapse button-->
     <button *ngIf="newsFacts" pButton type="button"
-            [icon]="!newsFacts.length ? 'pi pi-chevron-left': 'pi pi-chevron-right'"
             class="collapse-button"
-            (click)="collapse()"></button>
+            (click)="collapse()">
+        <svg *ngIf="!newsFacts.length" data-p-icon="'pi pi-chevron-left'"></svg>
+        <svg *ngIf="newsFacts.length" data-p-icon="'pi pi-chevron-right'"></svg>
+    </button>
 </div>
