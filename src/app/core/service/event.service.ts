@@ -157,8 +157,8 @@ export class EventService {
     }
 
     listEvents(): Observable<EventDetail[]> {
-        // return this.http.get<EventDetail[]>(`${environment.serverUrl}/event/list`);
-        return of(this.events);
+        return this.http.get<EventDetail[]>(`${environment.serverUrl}/event/list`);
+        // return of(this.events);
     }
 
     addEvent(
