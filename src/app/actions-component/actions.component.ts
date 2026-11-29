@@ -8,7 +8,6 @@ import {EventInfo} from "../model/event-info.model";
 
 @Component({
     selector: 'actions',
-    standalone: true,
     imports: [
         Button
     ],

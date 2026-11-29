@@ -11,7 +11,6 @@ import {VideoPlayerComponent} from "./video-player/video-player.component";
     selector: "sk-event-detail",
     styleUrls: ["./event-detail.component.scss"],
     templateUrl: "./event-detail.component.html",
-    standalone: true,
     imports: [
         CommonModule,
         VideoPlayerComponent

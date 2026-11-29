@@ -12,8 +12,7 @@ import {VgOverlayPlayModule} from "@videogular/ngx-videogular/overlay-play";
         VgOverlayPlayModule,
         VgBufferingModule,
         VgControlsModule,
-    ],
-    standalone: true
+    ]
 })
 export class VideoPlayerComponent {
 

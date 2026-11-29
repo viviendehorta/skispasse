@@ -24,8 +24,7 @@ import {LonLat} from "../../model/lonlat.model";
     styleUrls: ["./event-map.component.scss"],
     imports: [
         CommonModule,
-    ],
-    standalone: true
+    ]
 })
 export class EventMapComponent implements OnInit {
     readonly baseMarkerPath = "/assets/map-markers/unselected.png";

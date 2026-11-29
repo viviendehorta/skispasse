@@ -11,7 +11,6 @@ import {mapActions, mapFeature, MapState} from "../../core/map-store";
 @Component({
     templateUrl: "./event-creation.component.html",
     styleUrls: ["event-creation.component.scss"],
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         InputText,

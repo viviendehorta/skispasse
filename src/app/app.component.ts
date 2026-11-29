@@ -14,7 +14,6 @@ import {ToastMessageService} from "./core/service/toast-message.service";
     selector: 'sk-app',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
-    standalone: true,
     imports: [
         EventMapComponent,
         RouterOutlet,
