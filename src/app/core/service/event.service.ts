@@ -1,6 +1,6 @@
 import {HttpClient} from "@angular/common/http";
 import {inject, Service} from '@angular/core';
-import {delay, Observable, of} from "rxjs";
+import {delay, map, Observable, of} from "rxjs";
 import {environment} from "../../../environments/environment";
 import {EventDetail} from "../../model/event-detail.model";
 import {EventInfo} from "../../model/event-info.model";
@@ -152,13 +152,24 @@ export class EventService {
                 };
                 return newEvent;
             })
-        ]
+        ];
         return of([...this.events]).pipe(delay(3000));
     }
 
     listEvents(): Observable<EventDetail[]> {
-        return this.http.get<EventDetail[]>(`${environment.serverUrl}/event/list`);
-        // return of(this.events);
+        return this.http.get<any[]>(`${environment.serverUrl}/api/public/event/list`).pipe(
+            map(rawEvents => rawEvents.map(rawEvent => {
+                    return {
+                        ...rawEvent,
+                        media: {
+                            type: rawEvent.mediaType,
+                            contentType: rawEvent.mediaContentType,
+                            url: rawEvent.mediaUri
+                        }
+                    };
+                })
+            )
+        );
     }
 
     addEvent(
