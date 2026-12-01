@@ -4,7 +4,6 @@ import {createActionGroup, createFeature, createReducer, createSelector, emptyPr
 import {produce} from "immer";
 import {catchError, map, of, switchMap} from "rxjs";
 import {EventDetail} from "../model/event-detail.model";
-import {EventInfo} from "../model/event-info.model";
 import {LonLat} from "../model/lonlat.model";
 import {EventService} from "./service/event.service";
 
@@ -12,7 +11,6 @@ export interface MapState {
     errorMessage: string | null,
     events: EventDetail[],
     isAddingEvent: boolean,
-    isImportingEvents: boolean,
     isInError: boolean,
     isLoadingEvents: boolean,
     locationForEventCreation: LonLat | null,
@@ -24,14 +22,9 @@ const initialState: MapState = {
     errorMessage: null,
     events: [],
     isAddingEvent: false,
-    isImportingEvents: false,
     isInError: false,
     isLoadingEvents: false,
     locationForEventCreation: null,
-    // locationForEventCreation: {
-    //     longitude: -45.52856125000001,
-    //     latitude: -1.5662338085302565
-    // },
     selectedEventId: null,
     selectingLocation: false,
 };
@@ -48,9 +41,6 @@ export const mapActions = createActionGroup({
             latitude: number,
             mediaFile: File }>(),
         addEventSuccess: props<{ eventDetail: EventDetail }>(),
-
-        importEvents: props<{ events: EventInfo[] }>(),
-        importEventsSuccess: props<{ allEvents: EventDetail[] }>(),
 
         loadEvents: emptyProps(),
         loadEventsSuccess: props<{ events: EventDetail[] }>(),
@@ -76,18 +66,6 @@ export const mapFeature = createFeature({
                 draft.events = [...state.events, eventDetail];
                 draft.locationForEventCreation = null;
                 draft.isAddingEvent = false;
-            });
-        }),
-        on(mapActions.importEvents, (state, {events}) => {
-            return produce(state, draft => {
-                draft.isImportingEvents = true;
-            });
-        }),
-        on(mapActions.importEventsSuccess, (state, {allEvents}) => {
-            return produce(state, draft => {
-                draft.events = allEvents;
-                draft.selectedEventId = null;
-                draft.isImportingEvents = false;
             });
         }),
         on(mapActions.loadEvents, (state, {}) => {
@@ -166,22 +144,6 @@ const addEventEffect = createEffect(
     {functional: true}
 );
 
-const importEventsEffect = createEffect(
-    (actions$ = inject(Actions), eventService = inject(EventService)) => {
-        return actions$.pipe(
-            ofType(mapActions.importEvents),
-            switchMap(action => eventService.importEvents(action.events).pipe(
-                map(allEvents => mapActions.importEventsSuccess({allEvents: allEvents})),
-                catchError((error) => {
-                    console.error(error);
-                    return of(mapActions.setInError({errorMessage: error}));
-                })
-            ))
-        );
-    },
-    {functional: true}
-);
-
 const loadEventsEffect = createEffect(
     (actions$ = inject(Actions), eventService = inject(EventService)) => {
         return actions$.pipe(
@@ -200,6 +162,5 @@ const loadEventsEffect = createEffect(
 
 export const mapEffects = {
     addEventEffect,
-    importEventsEffect,
     loadEventsEffect
 };

@@ -2,7 +2,6 @@ import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {Store} from "@ngrx/store";
 import exportFromJSON from "export-from-json";
 import {Button} from "primeng/button";
-import {from} from "rxjs";
 import {mapActions, mapFeature, MapState} from "../core/map-store";
 import {EventInfo} from "../model/event-info.model";
 
@@ -19,7 +18,6 @@ export class ActionsComponent {
     @Input() isDisableEventCreation: boolean;
 
     protected isRunningExport: boolean = false;
-    protected isRunningImport: boolean = false;
 
     events: EventInfo[];
 
@@ -43,19 +41,6 @@ export class ActionsComponent {
 
     protected toggleSelectingLocation() {
         this.mapStore.dispatch(mapActions.toggleSelectingLocation());
-    }
-
-    protected importEvents() {
-        from(fetch("/assets/sample_exports/events_data.json")
-            .then(response => {
-                if (!response.ok) {
-                    this.mapStore.dispatch(mapActions.setInError({errorMessage: `L'import a échoué.`}));
-                }
-                return response.json();
-            }))
-            .subscribe((eventsJson: EventInfo[]) => {
-                this.mapStore.dispatch(mapActions.importEvents({events: eventsJson}));
-            });
     }
 
     protected exportEvents() {

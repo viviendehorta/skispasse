@@ -1,5 +1,5 @@
 export interface EventMedia {
-    type: "VIDEO" | "IMAGE";
+    type: "VIDEO" | "PHOTO";
     contentType: string;
     url: string;
 }
