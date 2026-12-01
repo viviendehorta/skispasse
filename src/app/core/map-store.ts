@@ -45,7 +45,8 @@ export const mapActions = createActionGroup({
             country: string,
             category: string,
             longitude: number,
-            latitude: number }>(),
+            latitude: number,
+            mediaFile: File }>(),
         addEventSuccess: props<{ eventDetail: EventDetail }>(),
 
         importEvents: props<{ events: EventInfo[] }>(),
@@ -152,6 +153,7 @@ const addEventEffect = createEffect(
                 action.category,
                 action.longitude,
                 action.latitude,
+                action.mediaFile
             ).pipe(
                 map(eventDetail => mapActions.addEventSuccess({eventDetail: eventDetail})),
                 catchError((error) => {

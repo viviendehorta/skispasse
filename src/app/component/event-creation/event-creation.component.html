@@ -48,16 +48,17 @@
                 class="file-upload"
                 accept="image/jpeg"
                 mode="advanced"
-                [multiple]="true"
-                [maxFileSize]="5000000"
+                [maxFileSize]="10000000"
                 [showCancelButton]="false"
                 [showUploadButton]="false"
-                chooseLabel="Ajouter des fichiers"
+                chooseLabel="Sélectionner l'image ou la vidéo"
                 (onSelect)="onSelect($event)">
         </p-fileupload>
 
         <div class="action-bar">
-            <p-button type="submit" label="Valider"></p-button>
+            <button pButton type="submit">
+                <label>Valider</label>
+            </button>
         </div>
     </form>
 </div>

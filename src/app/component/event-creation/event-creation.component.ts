@@ -2,7 +2,7 @@ import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
 import {Router} from "@angular/router";
 import {Store} from "@ngrx/store";
-import {Button} from "primeng/button";
+import {ButtonDirective} from "primeng/button";
 import {FileSelectEvent, FileUpload} from "primeng/fileupload";
 import {InputText} from "primeng/inputtext";
 import {Select} from "primeng/select";
@@ -14,9 +14,9 @@ import {mapActions, mapFeature, MapState} from "../../core/map-store";
     imports: [
         ReactiveFormsModule,
         InputText,
-        Button,
         Select,
         FileUpload,
+        ButtonDirective,
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
     providers: []
@@ -72,6 +72,8 @@ export class EventCreationComponent implements OnInit {
         }
     ];
 
+    mediaFile: File | null;
+
     constructor(
         private fb: FormBuilder,
         private mapStore: Store<MapState>,
@@ -107,20 +109,21 @@ export class EventCreationComponent implements OnInit {
     }
 
     protected onSubmit() {
-        if (this.creationForm.valid) {
+        if (this.creationForm.valid && this.mediaFile) {
             this.mapStore.dispatch(mapActions.addEvent({
                 title: this.titleControl.value,
                 city: this.cityControl.value,
                 country: this.countryControl.value,
                 category: this.categoryControl.value!!,
                 longitude: this.longitudeControl.value!!,
-                latitude: this.latitudeControl.value!!
+                latitude: this.latitudeControl.value!!,
+                mediaFile: this.mediaFile
             }));
             this.router.navigate([""]);
         }
     }
 
-    protected onSelect(fileSelectEvent: FileSelectEvent) {
-        console.log(JSON.stringify(fileSelectEvent));
+    protected onSelect(fileSelectionEvent: FileSelectEvent) {
+        this.mediaFile = fileSelectionEvent.files[0];
     }
 }

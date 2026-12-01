@@ -173,35 +173,11 @@ export class EventService {
     }
 
     addEvent(
-        title: string,
-        city: string,
-        country: string,
-        category: string,
-        longitude: number,
-        latitude: number): Observable<EventDetail> {
-        // return throwError(() => new Error("Erreur back mockée."))
-        let eventId = this.nextIdEvent.toString();
-        this.nextIdEvent += 1;
-        let newEvent: EventDetail = {
-            id: eventId,
-            title: title,
-            city: city,
-            country: country,
-            address: "",
-            categoryId: category,
-            location: {
-                longitude: longitude,
-                latitude: latitude
-            },
-            media: {
-                type: "IMAGE",
-                contentType: "image/jpeg",
-                url: "no-url"
-            },
-            eventDate: new Date(),
-            created: new Date()
-        };
-        this.events = [...this.events, newEvent];
-        return of(newEvent).pipe(delay(3000));
+        title: string, city: string, country: string, category: string, longitude: number, latitude: number, mediaFile: File): Observable<EventDetail> {
+        const eventData = {title, city, country, category, longitude, latitude};
+        const formData = new FormData();
+        formData.append("event_data", new Blob([JSON.stringify(eventData)], {type: "application/json"}));
+        formData.append("media_file", mediaFile, mediaFile.name);
+        return this.http.post<EventDetail>(`${environment.serverUrl}/api/public/event/create`, formData);
     }
 }
