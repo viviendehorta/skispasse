@@ -56,7 +56,7 @@
         </p-fileupload>
 
         <div class="action-bar">
-            <button pButton type="submit">
+            <button pButton type="submit" [disabled]="isAddingEvent()">
                 <label>Valider</label>
             </button>
         </div>

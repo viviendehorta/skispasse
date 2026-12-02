@@ -2,16 +2,16 @@ import {inject} from "@angular/core";
 import {Actions, createEffect, ofType} from "@ngrx/effects";
 import {createActionGroup, createFeature, createReducer, createSelector, emptyProps, on, props} from "@ngrx/store";
 import {produce} from "immer";
-import {catchError, concatMap, map, of, switchMap} from "rxjs";
+import {Router} from "@angular/router";
+import {catchError, concatMap, filter, map, of, switchMap, tap} from "rxjs";
 import {EventDetail} from "../model/event-detail.model";
 import {LonLat} from "../model/lonlat.model";
 import {EventService} from "./service/event.service";
+import {ToastMessageService} from "./service/toast-message.service";
 
 export interface MapState {
-    errorMessage: string | null,
     events: EventDetail[],
     isAddingEvent: boolean,
-    isInError: boolean,
     isLoadingEvents: boolean,
     locationForEventCreation: LonLat | null,
     selectedEventId: string | null,
@@ -19,10 +19,8 @@ export interface MapState {
 }
 
 const initialState: MapState = {
-    errorMessage: null,
     events: [],
     isAddingEvent: false,
-    isInError: false,
     isLoadingEvents: false,
     locationForEventCreation: null,
     selectedEventId: null,
@@ -41,11 +39,12 @@ export const mapActions = createActionGroup({
             latitude: number,
             mediaFile: File }>(),
         addEventSuccess: props<{ eventDetail: EventDetail }>(),
+        addEventFailure: props<{ title: string }>(),
 
         loadEvents: emptyProps(),
         loadEventsSuccess: props<{ events: EventDetail[] }>(),
+        loadEventsFailure: emptyProps(),
 
-        setInError: props<{ errorMessage: string }>(),
         setLocationForEventCreation: props<{ location: LonLat }>(),
         setSelectedEvent: props<{ eventId: string | null }>(),
         toggleSelectingLocation: emptyProps(),
@@ -79,13 +78,17 @@ export const mapFeature = createFeature({
                 draft.isLoadingEvents = false;
             });
         }),
-        on(mapActions.setInError, (state, {errorMessage}) => {
-            return produce(state, draft => {
-                draft.isInError = true;
-                draft.errorMessage = errorMessage;
-                draft.isLoadingEvents = false;
-                draft.isAddingEvent = false;
-            });
+        on(mapActions.addEventFailure, (state) => {
+            return {
+                ...state,
+                isAddingEvent: false
+            };
+        }),
+        on(mapActions.loadEventsFailure, (state) => {
+            return {
+                ...state,
+                isLoadingEvents: false
+            };
         }),
         on(mapActions.setLocationForEventCreation, (state, {location}) => {
             return {
@@ -136,7 +139,7 @@ const addEventEffect = createEffect(
                 map(eventDetail => mapActions.addEventSuccess({eventDetail: eventDetail})),
                 catchError((error) => {
                     console.error(error);
-                    return of(mapActions.setInError({errorMessage: `Erreur de création de l'évènement "${action.title}".`}));
+                    return of(mapActions.addEventFailure({title: action.title}));
                 })
             ))
         );
@@ -152,7 +155,7 @@ const loadEventsEffect = createEffect(
                 map(events => mapActions.loadEventsSuccess({events: events})),
                 catchError((error) => {
                     console.error(error);
-                    return of(mapActions.setInError({errorMessage: "Erreur de chargement des évènements."}));
+                    return of(mapActions.loadEventsFailure());
                 })
             ))
         );
@@ -160,7 +163,41 @@ const loadEventsEffect = createEffect(
     {functional: true}
 );
 
+const addEventFailureToastEffect = createEffect(
+    (actions$ = inject(Actions), toastMessageService = inject(ToastMessageService)) => {
+        return actions$.pipe(
+            ofType(mapActions.addEventFailure),
+            tap(({title}) => toastMessageService.displayError(`Erreur de création de l'évènement "${title}".`))
+        );
+    },
+    {functional: true, dispatch: false}
+);
+
+const loadEventsFailureToastEffect = createEffect(
+    (actions$ = inject(Actions), toastMessageService = inject(ToastMessageService)) => {
+        return actions$.pipe(
+            ofType(mapActions.loadEventsFailure),
+            tap(() => toastMessageService.displayError("Erreur de chargement des évènements."))
+        );
+    },
+    {functional: true, dispatch: false}
+);
+
+const navigateHomeAfterAddEventEffect = createEffect(
+    (actions$ = inject(Actions), router = inject(Router)) => {
+        return actions$.pipe(
+            ofType(mapActions.addEventSuccess),
+            filter(() => router.url.startsWith("/event-creation")),
+            tap(() => router.navigate([""]))
+        );
+    },
+    {functional: true, dispatch: false}
+);
+
 export const mapEffects = {
     addEventEffect,
-    loadEventsEffect
+    loadEventsEffect,
+    addEventFailureToastEffect,
+    loadEventsFailureToastEffect,
+    navigateHomeAfterAddEventEffect
 };

@@ -9,7 +9,6 @@ import {filter} from "rxjs";
 import {ActionsComponent} from "./actions-component/actions.component";
 import {EventMapComponent} from "./component/events-map/event-map.component";
 import {mapActions, mapFeature, MapState} from "./core/map-store";
-import {ToastMessageService} from "./core/service/toast-message.service";
 
 @Component({
     selector: 'sk-app',
@@ -24,9 +23,6 @@ import {ToastMessageService} from "./core/service/toast-message.service";
         ActionsComponent,
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
-    providers: [
-        ToastMessageService
-    ]
 })
 export class AppComponent {
     @ViewChild('contentDrawerRef') drawerRef!: Drawer;
@@ -35,16 +31,7 @@ export class AppComponent {
     constructor(
         private router: Router,
         private mapStore: Store<MapState>,
-        private readonly toastMessageService: ToastMessageService
     ) {
-        this.mapStore.select(mapFeature.selectErrorMessage)
-            .pipe(
-                filter(errorMessage => !!errorMessage),
-                takeUntilDestroyed()
-            )
-            .subscribe(errorMessage => {
-                this.toastMessageService.displayError(errorMessage!);
-            });
         this.mapStore.select(mapFeature.selectSelectedEventId)
             .pipe(
                 filter(eventId => eventId === null),

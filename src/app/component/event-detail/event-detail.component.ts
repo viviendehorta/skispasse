@@ -61,16 +61,15 @@ export class EventDetailComponent {
     private readonly store = inject(Store);
     private readonly selectedEventDetail = this.store.selectSignal(mapFeature.selectSelectedEventDetail);
 
-    //keeps the last selected event when the selection is cleared (same behaviour as the former filter(!!selectedEvent))
-    readonly eventDetail = linkedSignal<EventDetail | null, EventDetail | null>({
+    readonly lastSelectedEventDetail = linkedSignal<EventDetail | null, EventDetail | null>({
         source: this.selectedEventDetail,
         computation: (selectedEvent, previous) => selectedEvent ?? previous?.value ?? null
     });
     readonly categoryLabel = computed(() =>
-        this.categoryValues.find(c => c.value === this.eventDetail()?.categoryId)?.label || "No category"
+        this.categoryValues.find(c => c.value === this.lastSelectedEventDetail()?.categoryId)?.label || "No category"
     );
     readonly formattedDate = computed(() => {
-        const eventDetail = this.eventDetail();
+        const eventDetail = this.lastSelectedEventDetail();
         return eventDetail ? moment(eventDetail.eventDate).format("DD/MM/YYYY") : "";
     });
 }

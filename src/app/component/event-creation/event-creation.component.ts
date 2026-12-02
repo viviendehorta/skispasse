@@ -1,6 +1,5 @@
 import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
-import {Router} from "@angular/router";
 import {Store} from "@ngrx/store";
 import {ButtonDirective} from "primeng/button";
 import {FileSelectEvent, FileUpload} from "primeng/fileupload";
@@ -23,9 +22,9 @@ import {mapActions, mapFeature} from "../../core/map-store";
 })
 export class EventCreationComponent {
     private readonly mapStore = inject(Store);
-    private readonly router = inject(Router);
 
-    //the location is only needed to prefill the form when it opens: read once, no subscription
+    protected readonly isAddingEvent = this.mapStore.selectSignal(mapFeature.selectIsAddingEvent);
+
     private readonly location = this.mapStore.selectSignal(mapFeature.selectLocationForEventCreation)();
 
     readonly titleControl = new FormControl<string>("", {
@@ -114,7 +113,6 @@ export class EventCreationComponent {
                 latitude: this.latitudeControl.value!!,
                 mediaFile: this.mediaFile
             }));
-            this.router.navigate([""]);
         }
     }
 
