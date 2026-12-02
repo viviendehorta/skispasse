@@ -3,18 +3,20 @@ import {Actions, createEffect, ofType} from "@ngrx/effects";
 import {createActionGroup, createFeature, createReducer, createSelector, emptyProps, on, props} from "@ngrx/store";
 import {produce} from "immer";
 import {Router} from "@angular/router";
+import {getRouterSelectors} from "@ngrx/router-store";
 import {catchError, concatMap, filter, map, of, switchMap, tap} from "rxjs";
 import {EventDetail} from "../model/event-detail.model";
 import {LonLat} from "../model/lonlat.model";
 import {EventService} from "./service/event.service";
 import {ToastMessageService} from "./service/toast-message.service";
 
+const {selectRouteParam} = getRouterSelectors();
+
 export interface MapState {
     events: EventDetail[],
     isAddingEvent: boolean,
     isLoadingEvents: boolean,
     locationForEventCreation: LonLat | null,
-    selectedEventId: string | null,
     selectingLocation: boolean,
 }
 
@@ -23,7 +25,6 @@ const initialState: MapState = {
     isAddingEvent: false,
     isLoadingEvents: false,
     locationForEventCreation: null,
-    selectedEventId: null,
     selectingLocation: false,
 };
 
@@ -46,7 +47,6 @@ export const mapActions = createActionGroup({
         loadEventsFailure: emptyProps(),
 
         setLocationForEventCreation: props<{ location: LonLat }>(),
-        setSelectedEvent: props<{ eventId: string | null }>(),
         toggleSelectingLocation: emptyProps(),
     },
 });
@@ -97,11 +97,6 @@ export const mapFeature = createFeature({
                 selectingLocation: false
             };
         }),
-        on(mapActions.setSelectedEvent, (state, {eventId}) => {
-            return produce(state, draft => {
-                draft.selectedEventId = eventId;
-            });
-        }),
         on(mapActions.toggleSelectingLocation, (state, {}) => {
             return {
                 ...state,
@@ -109,10 +104,10 @@ export const mapFeature = createFeature({
             };
         }),
     ),
-    extraSelectors: ({selectEvents, selectSelectedEventId}) => ({
+    extraSelectors: ({selectEvents}) => ({
         selectSelectedEventDetail: createSelector(
             selectEvents,
-            selectSelectedEventId,
+            selectRouteParam("eventId"),
             (events, selectedEventId): EventDetail | null => {
                 if (!selectedEventId) {
                     return null;

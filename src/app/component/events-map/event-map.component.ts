@@ -88,7 +88,6 @@ export class EventMapComponent implements OnInit {
         //select new event
         if (newSelectedEvent && this.eventMarkersById[newSelectedEvent.id]) {
             this.eventMarkersById[newSelectedEvent.id].set("selected", true);
-            this.router.navigate([`/event-detail/${newSelectedEvent.id}`]);
         }
         this.selectedEvent = newSelectedEvent;
         this.eventMarkersLayer.changed();
@@ -146,8 +145,8 @@ export class EventMapComponent implements OnInit {
         });
     }
 
-    private selectEvent(eventId: string | null) {
-        this.mapStore.dispatch(mapActions.setSelectedEvent({eventId: eventId}));
+    private selectEvent(eventId: string) {
+        this.router.navigate(["/event-detail", eventId]);
     }
 
     private displayEventsOnMap(events: EventDetail[]) {
@@ -189,7 +188,7 @@ export class EventMapComponent implements OnInit {
 
     private resetEventSelection() {
         if (this.selectedEvent) {
-            this.mapStore.dispatch(mapActions.setSelectedEvent({eventId: null}));
+            this.router.navigate([""]);
         }
     }
 }

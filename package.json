@@ -19,6 +19,7 @@
     "@angular/platform-browser-dynamic": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@ngrx/effects": "22.0.1",
+    "@ngrx/router-store": "22.0.1",
     "@ngrx/store": "22.0.1",
     "@ngrx/store-devtools": "22.0.1",
     "@primeuix/themes": "3.1.1",
