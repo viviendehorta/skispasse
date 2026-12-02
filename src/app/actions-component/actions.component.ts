@@ -25,7 +25,7 @@ export class ActionsComponent {
         this.mapStore.select(mapFeature.selectEvents).subscribe(events => {
             this.events = events.map(eventDetail => {
                 return {
-                    title: eventDetail.country,
+                    title: eventDetail.title,
                     location: eventDetail.location,
                     media: eventDetail.media,
                     categoryId: eventDetail.categoryId,

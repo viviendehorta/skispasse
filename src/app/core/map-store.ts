@@ -2,7 +2,7 @@ import {inject} from "@angular/core";
 import {Actions, createEffect, ofType} from "@ngrx/effects";
 import {createActionGroup, createFeature, createReducer, createSelector, emptyProps, on, props} from "@ngrx/store";
 import {produce} from "immer";
-import {catchError, map, of, switchMap} from "rxjs";
+import {catchError, concatMap, map, of, switchMap} from "rxjs";
 import {EventDetail} from "../model/event-detail.model";
 import {LonLat} from "../model/lonlat.model";
 import {EventService} from "./service/event.service";
@@ -124,7 +124,7 @@ const addEventEffect = createEffect(
     (actions$ = inject(Actions), eventService = inject(EventService)) => {
         return actions$.pipe(
             ofType(mapActions.addEvent),
-            switchMap((action) => eventService.addEvent(
+            concatMap((action) => eventService.addEvent(
                 action.title,
                 action.city,
                 action.country,
