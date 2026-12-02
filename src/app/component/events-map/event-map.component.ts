@@ -1,5 +1,5 @@
 import {CommonModule} from "@angular/common";
-import {ChangeDetectionStrategy, Component, effect, inject, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, effect, inject, OnInit} from '@angular/core';
 import {Router} from "@angular/router";
 import {Store} from "@ngrx/store";
 import {Feature, MapBrowserEvent, View} from "ol";
@@ -14,9 +14,8 @@ import VectorSource from "ol/source/Vector";
 import {Icon, Style} from "ol/style";
 import {from} from "rxjs";
 import {environment} from "../../../environments/environment";
-import {mapActions, mapFeature} from "../../core/map-store";
+import {appActions, appFeature} from "../../core/app-store";
 import {EventDetail} from "../../model/event-detail.model";
-import {LonLat} from "../../model/lonlat.model";
 
 @Component({
     templateUrl: "./event-map.component.html",
@@ -40,26 +39,27 @@ export class EventMapComponent implements OnInit {
     readonly distanceInPixelAroundMarker = 3;
     readonly mapAnimationDuration = 1000;
 
-    private readonly mapStore = inject(Store);
+    private readonly appStore = inject(Store);
     private readonly router = inject(Router);
 
-    protected readonly isSelectingLocation = this.mapStore.selectSignal(mapFeature.selectSelectingLocation);
-    protected readonly isLoadingEvents = this.mapStore.selectSignal(mapFeature.selectIsLoadingEvents);
-    protected readonly isAddingEvent = this.mapStore.selectSignal(mapFeature.selectIsAddingEvent);
-    private readonly events = this.mapStore.selectSignal(mapFeature.selectEvents);
-    private readonly selectedEventDetail = this.mapStore.selectSignal(mapFeature.selectSelectedEventDetail);
+    protected readonly isSelectingLocation = this.appStore.selectSignal(appFeature.selectIsSelectingLocation);
+    protected readonly isLoadingEvents = this.appStore.selectSignal(appFeature.selectIsLoadingEvents);
+    protected readonly isAddingEvent = this.appStore.selectSignal(appFeature.selectIsAddingEvent);
+    private readonly events = this.appStore.selectSignal(appFeature.selectEvents);
+    private readonly selectedEventDetail = this.appStore.selectSignal(appFeature.selectSelectedEventDetail);
+    private readonly selectedEventId = computed(() => this.selectedEventDetail()?.id ?? null);
+
+    private readonly syncMarkersWithEvents = effect(() => this.displayEventsOnMap(this.events()));
+
+    private readonly syncMarkerHighlightWithSelection = effect(() => this.refreshMarkerStyles(this.selectedEventId()));
 
     map: OLMap;
-    eventMarkersById!: { [id: string]: Feature<Point> };
-    selectedEvent: EventDetail | null = null;
 
     eventMarkersLayer: VectorLayer;
     eventMarkersSource: VectorSource;
 
     constructor() {
         this.configureMapLayers();
-        effect(() => this.displayEventsOnMap(this.events()));
-        effect(() => this.updateEventSelection(this.selectedEventDetail()));
     }
 
     ngOnInit(): void {
@@ -77,32 +77,14 @@ export class EventMapComponent implements OnInit {
             this.initMapInteractions();
         });
 
-        this.mapStore.dispatch(mapActions.loadEvents());
-    }
-
-    private updateEventSelection(newSelectedEvent: EventDetail | null) {
-        //unselect previously selected event
-        if (this.selectedEvent && this.selectedEvent.id !== newSelectedEvent?.id) {
-            this.eventMarkersById[this.selectedEvent.id].set("selected", false);
-        }
-        //select new event
-        if (newSelectedEvent && this.eventMarkersById[newSelectedEvent.id]) {
-            this.eventMarkersById[newSelectedEvent.id].set("selected", true);
-        }
-        this.selectedEvent = newSelectedEvent;
-        this.eventMarkersLayer.changed();
+        this.appStore.dispatch(appActions.loadEvents());
     }
 
     private initMapInteractions() {
         this.map.on("click", (mapClickEvent: MapBrowserEvent) => {
             if (this.isSelectingLocation()) {
-                let olLonLat = toLonLat(mapClickEvent.coordinate);
-                let location: LonLat = {
-                    longitude: olLonLat[0],
-                    latitude: olLonLat[1]
-                };
-                this.mapStore.dispatch(mapActions.setLocationForEventCreation({location: location}));
-                this.router.navigate(["event-creation"]);
+                const [longitude, latitude] = toLonLat(mapClickEvent.coordinate);
+                this.router.navigate(["event-creation"], {queryParams: {lon: longitude, lat: latitude}});
             } else {
                 let markerFeaturesAtPixelClicked: FeatureLike[] = this.map.getFeaturesAtPixel(mapClickEvent.pixel, {
                     layerFilter: layer => layer === this.eventMarkersLayer,
@@ -149,16 +131,13 @@ export class EventMapComponent implements OnInit {
         this.router.navigate(["/event-detail", eventId]);
     }
 
+    private refreshMarkerStyles(selectedEventId: string | null) {
+        this.eventMarkersLayer.changed();
+    }
+
     private displayEventsOnMap(events: EventDetail[]) {
-        this.eventMarkersById = {};
-        let eventMarkers: Feature<Point>[] = [];
-        events.forEach(event => {
-            let eventMarker = this.toEventMarker(event);
-            eventMarkers.push(eventMarker);
-            this.eventMarkersById[event.id] = eventMarker;
-        });
         this.eventMarkersSource.clear();
-        this.eventMarkersSource.addFeatures(eventMarkers);
+        this.eventMarkersSource.addFeatures(events.map(event => this.toEventMarker(event)));
     }
 
     private configureMapLayers(): void {
@@ -175,7 +154,7 @@ export class EventMapComponent implements OnInit {
                     markerImagePath = this.groupMarkerPath;
                 } else { //mono marker
                     let feature = clusteredFeatures[0];
-                    if (feature.get("selected")) { //selected marker
+                    if (feature.get("eventId") === this.selectedEventId()) { //selected marker
                         markerImagePath = this.selectedMarkerPath;
                     } else { //normal marker
                         markerImagePath = this.baseMarkerPath;
@@ -187,7 +166,7 @@ export class EventMapComponent implements OnInit {
     }
 
     private resetEventSelection() {
-        if (this.selectedEvent) {
+        if (this.selectedEventId()) {
             this.router.navigate([""]);
         }
     }

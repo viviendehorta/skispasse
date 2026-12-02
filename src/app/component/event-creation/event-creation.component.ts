@@ -5,7 +5,7 @@ import {ButtonDirective} from "primeng/button";
 import {FileSelectEvent, FileUpload} from "primeng/fileupload";
 import {InputText} from "primeng/inputtext";
 import {Select} from "primeng/select";
-import {mapActions, mapFeature} from "../../core/map-store";
+import {appActions, appFeature} from "../../core/app-store";
 
 @Component({
     templateUrl: "./event-creation.component.html",
@@ -21,11 +21,11 @@ import {mapActions, mapFeature} from "../../core/map-store";
     providers: []
 })
 export class EventCreationComponent {
-    private readonly mapStore = inject(Store);
+    private readonly appStore = inject(Store);
 
-    protected readonly isAddingEvent = this.mapStore.selectSignal(mapFeature.selectIsAddingEvent);
+    protected readonly isAddingEvent = this.appStore.selectSignal(appFeature.selectIsAddingEvent);
 
-    private readonly location = this.mapStore.selectSignal(mapFeature.selectLocationForEventCreation)();
+    private readonly location = this.appStore.selectSignal(appFeature.selectLocationForEventCreation)();
 
     readonly titleControl = new FormControl<string>("", {
         nonNullable: true,
@@ -104,14 +104,16 @@ export class EventCreationComponent {
 
     protected onSubmit() {
         if (this.creationForm.valid && this.mediaFile) {
-            this.mapStore.dispatch(mapActions.addEvent({
-                title: this.titleControl.value,
-                city: this.cityControl.value,
-                country: this.countryControl.value,
-                category: this.categoryControl.value!!,
-                longitude: this.longitudeControl.value!!,
-                latitude: this.latitudeControl.value!!,
-                mediaFile: this.mediaFile
+            this.appStore.dispatch(appActions.addEvent({
+                eventCreation: {
+                    title: this.titleControl.value,
+                    city: this.cityControl.value,
+                    country: this.countryControl.value,
+                    category: this.categoryControl.value!!,
+                    longitude: this.longitudeControl.value!!,
+                    latitude: this.latitudeControl.value!!,
+                    mediaFile: this.mediaFile
+                }
             }));
         }
     }

@@ -1,8 +1,8 @@
-import {ChangeDetectionStrategy, Component, inject, Input} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {Store} from "@ngrx/store";
 import exportFromJSON from "export-from-json";
 import {Button} from "primeng/button";
-import {mapActions, mapFeature} from "../core/map-store";
+import {appActions, appFeature} from "../core/app-store";
 import {EventInfo} from "../model/event-info.model";
 
 @Component({
@@ -15,15 +15,15 @@ import {EventInfo} from "../model/event-info.model";
     styleUrl: './actions.component.scss'
 })
 export class ActionsComponent {
-    @Input() isDisableEventCreation: boolean;
-
     protected isRunningExport: boolean = false;
 
-    private readonly mapStore = inject(Store);
-    private readonly events = this.mapStore.selectSignal(mapFeature.selectEvents);
+    private readonly appStore = inject(Store);
+    protected readonly isEventCreationDisabled = this.appStore.selectSignal(appFeature.selectIsContentPanelOpen);
+    private readonly events = this.appStore.selectSignal(appFeature.selectEvents);
 
     protected toggleSelectingLocation() {
-        this.mapStore.dispatch(mapActions.toggleSelectingLocation());
+
+        this.appStore.dispatch(appActions.toggleSelectingLocation());
     }
 
     protected exportEvents() {

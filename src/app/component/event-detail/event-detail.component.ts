@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy, Component, computed, inject, linkedSignal} from '@angular/core';
 import {Store} from "@ngrx/store";
 import moment from "moment";
-import {mapFeature} from "../../core/map-store";
+import {appFeature} from "../../core/app-store";
 import {EventDetail} from "../../model/event-detail.model";
 import {VideoPlayerComponent} from "./video-player/video-player.component";
 
@@ -58,8 +58,8 @@ export class EventDetailComponent {
             value: "EVENEMENTIEL"
         }
     ];
-    private readonly store = inject(Store);
-    private readonly selectedEventDetail = this.store.selectSignal(mapFeature.selectSelectedEventDetail);
+    private readonly appStore = inject(Store);
+    private readonly selectedEventDetail = this.appStore.selectSignal(appFeature.selectSelectedEventDetail);
 
     readonly lastSelectedEventDetail = linkedSignal<EventDetail | null, EventDetail | null>({
         source: this.selectedEventDetail,

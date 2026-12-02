@@ -8,7 +8,7 @@ import {provideStoreDevtools} from "@ngrx/store-devtools";
 import {ConfirmationService, MessageService} from "primeng/api";
 import {providePrimeNG} from "primeng/config";
 import {primengPreset} from "../style/primeng-preset";
-import {mapEffects, mapFeature} from "./core/map-store";
+import {appEffects, appFeature} from "./core/app-store";
 import {EventService} from "./core/service/event.service";
 import {routes} from "./routes";
 
@@ -30,8 +30,8 @@ export const appConfig: ApplicationConfig = {
         provideHttpClient(withXhr()),
         provideStore({router: routerReducer}),
         provideRouterStore(),
-        provideState(mapFeature),
-        provideEffects([mapEffects]),
+        provideState(appFeature),
+        provideEffects([appEffects]),
         provideStoreDevtools(),
         ConfirmationService,
         EventService,

@@ -1,10 +1,10 @@
 <div class="app" #appElement>
     <sk-events-map></sk-events-map>
     <p-toast class="message-toast" position="top-center"></p-toast>
-    <actions [isDisableEventCreation]="isActiveContentModal"></actions>
+    <actions></actions>
     <p-drawer #contentDrawerRef
               [appendTo]="appElement"
-              [(visible)]="isActiveContentModal"
+              [visible]="isContentPanelOpen()"
               position="right"
               [closable]="true"
               [closeOnEscape]="false"

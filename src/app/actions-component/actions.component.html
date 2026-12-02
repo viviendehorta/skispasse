@@ -1,5 +1,5 @@
 <div class="actions">
-    <p-button (onClick)="toggleSelectingLocation()" [disabled]="isDisableEventCreation" label="Évènement"
+    <p-button (onClick)="toggleSelectingLocation()" [disabled]="isEventCreationDisabled()" label="Évènement"
               icon="pi pi-plus">
     </p-button>
     <p-button (onClick)="exportEvents()" [disabled]="isRunningExport" label="Export"
