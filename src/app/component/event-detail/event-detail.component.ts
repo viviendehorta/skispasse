@@ -1,8 +1,7 @@
-import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, inject, linkedSignal} from '@angular/core';
 import {Store} from "@ngrx/store";
 import moment from "moment";
-import {filter} from "rxjs";
-import {mapFeature, MapState} from "../../core/map-store";
+import {mapFeature} from "../../core/map-store";
 import {EventDetail} from "../../model/event-detail.model";
 import {VideoPlayerComponent} from "./video-player/video-player.component";
 
@@ -16,7 +15,7 @@ import {VideoPlayerComponent} from "./video-player/video-player.component";
     changeDetection: ChangeDetectionStrategy.Eager,
     providers: []
 })
-export class EventDetailComponent implements OnInit {
+export class EventDetailComponent {
     categoryValues: { label: string, value: string | null }[] = [
         {
             label: "-",
@@ -59,22 +58,19 @@ export class EventDetailComponent implements OnInit {
             value: "EVENEMENTIEL"
         }
     ];
-    eventDetail: EventDetail;
-    categoryLabel: string;
-    formattedDate: string;
+    private readonly store = inject(Store);
+    private readonly selectedEventDetail = this.store.selectSignal(mapFeature.selectSelectedEventDetail);
 
-    constructor(
-        private store: Store<MapState>
-    ) {
-    }
-
-    ngOnInit(): void {
-        this.store.select(mapFeature.selectSelectedEventDetail).pipe(
-            filter(selectedEvent => !!selectedEvent)
-        ).subscribe((eventDetail: EventDetail | null) => {
-            this.eventDetail = eventDetail!;
-            this.categoryLabel = this.categoryValues.find(c => c.value === eventDetail?.categoryId)?.label || "No category";
-            this.formattedDate = `${moment(this.eventDetail.eventDate).format("DD/MM/YYYY")}`
-        });
-    }
+    //keeps the last selected event when the selection is cleared (same behaviour as the former filter(!!selectedEvent))
+    readonly eventDetail = linkedSignal<EventDetail | null, EventDetail | null>({
+        source: this.selectedEventDetail,
+        computation: (selectedEvent, previous) => selectedEvent ?? previous?.value ?? null
+    });
+    readonly categoryLabel = computed(() =>
+        this.categoryValues.find(c => c.value === this.eventDetail()?.categoryId)?.label || "No category"
+    );
+    readonly formattedDate = computed(() => {
+        const eventDetail = this.eventDetail();
+        return eventDetail ? moment(eventDetail.eventDate).format("DD/MM/YYYY") : "";
+    });
 }

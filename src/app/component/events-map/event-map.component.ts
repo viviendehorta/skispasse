@@ -1,6 +1,6 @@
 import {CommonModule} from "@angular/common";
-import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {ActivatedRoute, Router} from "@angular/router";
+import {ChangeDetectionStrategy, Component, effect, inject, OnInit} from '@angular/core';
+import {Router} from "@angular/router";
 import {Store} from "@ngrx/store";
 import {Feature, MapBrowserEvent, View} from "ol";
 import {apply} from "ol-mapbox-style";
@@ -14,7 +14,7 @@ import VectorSource from "ol/source/Vector";
 import {Icon, Style} from "ol/style";
 import {from} from "rxjs";
 import {environment} from "../../../environments/environment";
-import {mapActions, mapFeature, MapState} from "../../core/map-store";
+import {mapActions, mapFeature} from "../../core/map-store";
 import {EventDetail} from "../../model/event-detail.model";
 import {LonLat} from "../../model/lonlat.model";
 
@@ -40,9 +40,14 @@ export class EventMapComponent implements OnInit {
     readonly distanceInPixelAroundMarker = 3;
     readonly mapAnimationDuration = 1000;
 
-    isSelectingLocation: boolean = false;
-    isLoadingEvents: boolean = false;
-    isAddingEvent: boolean = false;
+    private readonly mapStore = inject(Store);
+    private readonly router = inject(Router);
+
+    protected readonly isSelectingLocation = this.mapStore.selectSignal(mapFeature.selectSelectingLocation);
+    protected readonly isLoadingEvents = this.mapStore.selectSignal(mapFeature.selectIsLoadingEvents);
+    protected readonly isAddingEvent = this.mapStore.selectSignal(mapFeature.selectIsAddingEvent);
+    private readonly events = this.mapStore.selectSignal(mapFeature.selectEvents);
+    private readonly selectedEventDetail = this.mapStore.selectSignal(mapFeature.selectSelectedEventDetail);
 
     map: OLMap;
     eventMarkersById!: { [id: string]: Feature<Point> };
@@ -51,23 +56,13 @@ export class EventMapComponent implements OnInit {
     eventMarkersLayer: VectorLayer;
     eventMarkersSource: VectorSource;
 
-    constructor(
-        private mapStore: Store<MapState>,
-        private router: Router,
-        private route: ActivatedRoute,
-    ) {
+    constructor() {
+        this.configureMapLayers();
+        effect(() => this.displayEventsOnMap(this.events()));
+        effect(() => this.updateEventSelection(this.selectedEventDetail()));
     }
 
     ngOnInit(): void {
-        this.configureMapLayers();
-        this.mapStore.select(mapFeature.selectIsAddingEvent).subscribe(isAddingEvent => this.isAddingEvent = isAddingEvent);
-        this.mapStore.select(mapFeature.selectIsLoadingEvents).subscribe(isLoadingEvents => this.isLoadingEvents = isLoadingEvents);
-        this.mapStore.select(mapFeature.selectSelectingLocation).subscribe(selectResult => this.isSelectingLocation = selectResult);
-        this.mapStore.select(mapFeature.selectEvents).subscribe(events => this.displayEventsOnMap(events));
-        this.mapStore.select(mapFeature.selectSelectedEventDetail).subscribe((newSelectedEvent: EventDetail | null) => {
-            this.updateEventSelection(newSelectedEvent);
-        });
-
         from(apply(new OLMap({
             view: new View({
                 constrainResolution: true,
@@ -101,7 +96,7 @@ export class EventMapComponent implements OnInit {
 
     private initMapInteractions() {
         this.map.on("click", (mapClickEvent: MapBrowserEvent) => {
-            if (this.isSelectingLocation) {
+            if (this.isSelectingLocation()) {
                 let olLonLat = toLonLat(mapClickEvent.coordinate);
                 let location: LonLat = {
                     longitude: olLonLat[0],
@@ -196,9 +191,5 @@ export class EventMapComponent implements OnInit {
         if (this.selectedEvent) {
             this.mapStore.dispatch(mapActions.setSelectedEvent({eventId: null}));
         }
-    }
-
-    private isOtherRouteActive(): boolean {
-        return this.route.snapshot.url.length > 0;
     }
 }

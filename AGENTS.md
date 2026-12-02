@@ -1,0 +1,1 @@
+N'ajoute pas de commentaire lorsque tu ajoutes du code : le code doit être suffisamment clair pour comprendre et si ce n'est pas le cas, il faut demander une validation.

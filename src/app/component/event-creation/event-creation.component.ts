@@ -1,12 +1,12 @@
-import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
+import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
+import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
 import {Router} from "@angular/router";
 import {Store} from "@ngrx/store";
 import {ButtonDirective} from "primeng/button";
 import {FileSelectEvent, FileUpload} from "primeng/fileupload";
 import {InputText} from "primeng/inputtext";
 import {Select} from "primeng/select";
-import {mapActions, mapFeature, MapState} from "../../core/map-store";
+import {mapActions, mapFeature} from "../../core/map-store";
 
 @Component({
     templateUrl: "./event-creation.component.html",
@@ -21,14 +21,43 @@ import {mapActions, mapFeature, MapState} from "../../core/map-store";
     changeDetection: ChangeDetectionStrategy.Eager,
     providers: []
 })
-export class EventCreationComponent implements OnInit {
-    creationForm: FormGroup;
-    titleControl: FormControl<string>;
-    cityControl: FormControl<string>;
-    countryControl: FormControl<string>;
-    categoryControl: FormControl<string | null>;
-    latitudeControl: FormControl<number | null>;
-    longitudeControl: FormControl<number | null>;
+export class EventCreationComponent {
+    private readonly mapStore = inject(Store);
+    private readonly router = inject(Router);
+
+    //the location is only needed to prefill the form when it opens: read once, no subscription
+    private readonly location = this.mapStore.selectSignal(mapFeature.selectLocationForEventCreation)();
+
+    readonly titleControl = new FormControl<string>("", {
+        nonNullable: true,
+        validators: Validators.required
+    });
+    readonly cityControl = new FormControl<string>("", {
+        nonNullable: true,
+        validators: Validators.required
+    });
+    readonly countryControl = new FormControl<string>("", {
+        nonNullable: true,
+        validators: Validators.required
+    });
+    readonly categoryControl = new FormControl<string | null>(null, {
+        validators: Validators.required
+    });
+    readonly latitudeControl = new FormControl<number | null>(this.location?.latitude ?? null, {
+        validators: Validators.required
+    });
+    readonly longitudeControl = new FormControl<number | null>(this.location?.longitude ?? null, {
+        validators: Validators.required
+    });
+    readonly creationForm = new FormGroup({
+        title: this.titleControl,
+        city: this.cityControl,
+        country: this.countryControl,
+        category: this.categoryControl,
+        latitude: this.latitudeControl,
+        longitude: this.longitudeControl,
+    });
+
     categoryValues: { label: string, value: string | null }[] = [
         {
             label: "-",
@@ -72,41 +101,7 @@ export class EventCreationComponent implements OnInit {
         }
     ];
 
-    mediaFile: File | null;
-
-    constructor(
-        private fb: FormBuilder,
-        private mapStore: Store<MapState>,
-        private router: Router
-    ) {
-    }
-
-    ngOnInit(): void {
-        this.mapStore.select(mapFeature.selectLocationForEventCreation).subscribe(location => {
-            this.titleControl = new FormControl<string>("", {
-                nonNullable: true,
-                validators: Validators.required
-            });
-            this.cityControl = new FormControl<string>("", {
-                nonNullable: true,
-                validators: Validators.required
-            });
-            this.countryControl = new FormControl<string>("", {
-                nonNullable: true,
-                validators: Validators.required
-            });
-            this.categoryControl = new FormControl<string | null>(null, {
-                validators: Validators.required
-            });
-            this.latitudeControl = new FormControl<number | null>(location?.latitude || null, {
-                validators: Validators.required
-            });
-            this.longitudeControl = new FormControl<number | null>(location?.longitude || null, {
-                validators: Validators.required
-            });
-            this.creationForm = this.fb.group([this.titleControl]);
-        });
-    }
+    mediaFile: File | null = null;
 
     protected onSubmit() {
         if (this.creationForm.valid && this.mediaFile) {

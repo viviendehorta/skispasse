@@ -1,4 +1,5 @@
 import {Component, ViewChild, ChangeDetectionStrategy} from '@angular/core';
+import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import {NavigationEnd, Router, RouterOutlet} from "@angular/router";
 import {Store} from "@ngrx/store";
 import {Button} from "primeng/button";
@@ -37,17 +38,23 @@ export class AppComponent {
         private readonly toastMessageService: ToastMessageService
     ) {
         this.mapStore.select(mapFeature.selectErrorMessage)
-            .pipe(filter(errorMessage => !!errorMessage))
+            .pipe(
+                filter(errorMessage => !!errorMessage),
+                takeUntilDestroyed()
+            )
             .subscribe(errorMessage => {
                 this.toastMessageService.displayError(errorMessage!);
             });
         this.mapStore.select(mapFeature.selectSelectedEventId)
-            .pipe(filter(eventId => eventId === null))
+            .pipe(
+                filter(eventId => eventId === null),
+                takeUntilDestroyed()
+            )
             .subscribe(() => {
                 this.isActiveContentModal = false;
                 this.goBackHome();
             });
-        this.router.events.subscribe(event => {
+        this.router.events.pipe(takeUntilDestroyed()).subscribe(event => {
             this.isActiveContentModal = event instanceof NavigationEnd
                 && event.urlAfterRedirects !== ""
                 && event.urlAfterRedirects !== "/";
