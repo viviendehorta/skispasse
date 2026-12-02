@@ -64,17 +64,8 @@ export class EventMapComponent implements OnInit {
         this.mapStore.select(mapFeature.selectIsLoadingEvents).subscribe(isLoadingEvents => this.isLoadingEvents = isLoadingEvents);
         this.mapStore.select(mapFeature.selectSelectingLocation).subscribe(selectResult => this.isSelectingLocation = selectResult);
         this.mapStore.select(mapFeature.selectEvents).subscribe(events => this.displayEventsOnMap(events));
-        this.mapStore.select(mapFeature.selectSelectedEventDetail).subscribe(newSelectedEvent => {
-            //unselect previously selected event
-            if (this.selectedEvent && this.selectedEvent.id !== newSelectedEvent?.id) {
-                this.eventMarkersById[this.selectedEvent.id].set("selected", false);
-            }
-            //select new event
-            if (newSelectedEvent && this.eventMarkersById[newSelectedEvent.id]) {
-                this.eventMarkersById[newSelectedEvent.id].set("selected", true);
-                this.router.navigate([`/event-detail/${newSelectedEvent.id}`]);
-            }
-            this.selectedEvent = newSelectedEvent;
+        this.mapStore.select(mapFeature.selectSelectedEventDetail).subscribe((newSelectedEvent: EventDetail | null) => {
+            this.updateEventSelection(newSelectedEvent);
         });
 
         from(apply(new OLMap({
@@ -92,6 +83,20 @@ export class EventMapComponent implements OnInit {
         });
 
         this.mapStore.dispatch(mapActions.loadEvents());
+    }
+
+    private updateEventSelection(newSelectedEvent: EventDetail | null) {
+        //unselect previously selected event
+        if (this.selectedEvent && this.selectedEvent.id !== newSelectedEvent?.id) {
+            this.eventMarkersById[this.selectedEvent.id].set("selected", false);
+        }
+        //select new event
+        if (newSelectedEvent && this.eventMarkersById[newSelectedEvent.id]) {
+            this.eventMarkersById[newSelectedEvent.id].set("selected", true);
+            this.router.navigate([`/event-detail/${newSelectedEvent.id}`]);
+        }
+        this.selectedEvent = newSelectedEvent;
+        this.eventMarkersLayer.changed();
     }
 
     private initMapInteractions() {
@@ -189,9 +194,6 @@ export class EventMapComponent implements OnInit {
 
     private resetEventSelection() {
         if (this.selectedEvent) {
-            // if (this.isOtherRouteActive()) {
-            //     console.log("regarde la route");
-            // }
             this.mapStore.dispatch(mapActions.setSelectedEvent({eventId: null}));
         }
     }
