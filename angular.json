@@ -32,6 +32,7 @@
                         ],
                         "styles": [
                             "src/assets/fonts/google-work-sans.css",
+                            "src/assets/fonts/noto-sans-condensed.css",
                             "node_modules/ol/ol.css",
                             "src/style/styles.scss"
                         ],
