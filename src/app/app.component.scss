@@ -35,21 +35,19 @@ $default-background-color: #efefef;
 
         .close-button {
           $button-padding: 10px;
+          padding: $button-padding;
+          background-color: transparent;
+          width: unset;
+          color: #777;
+          border: none;
 
-          button {
-            padding: $button-padding;
+          .pi {
+            font-size: 18px;
+          }
+
+          &:hover {
             background-color: transparent;
-            width: unset;
-            color: #777;
-            border: none;
-
-            .p-button-icon {
-              font-size: 18px;
-            }
-
-            &:hover {
-              color: #111;
-            }
+            color: #111;
           }
         }
       }

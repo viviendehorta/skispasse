@@ -1,7 +1,7 @@
 import {Component, ViewChild, ChangeDetectionStrategy, inject} from '@angular/core';
 import {Router, RouterOutlet} from "@angular/router";
 import {Store} from "@ngrx/store";
-import {Button} from "primeng/button";
+import {ButtonDirective} from "primeng/button";
 import {Drawer} from "primeng/drawer";
 import {Toast} from "primeng/toast";
 import {ActionsComponent} from "./actions-component/actions.component";
@@ -16,7 +16,7 @@ import {appFeature} from "./core/app-store";
         EventMapComponent,
         RouterOutlet,
         Drawer,
-        Button,
+        ButtonDirective,
         Toast,
         ActionsComponent,
     ],

@@ -12,8 +12,9 @@
               [modal]="false">
         <ng-template #headless>
             <div class="content-panel">
-                <p-button (click)="closeCallback($event)"
-                          class="close-button" type="button" icon="pi pi-times"></p-button>
+                <button pButton iconOnly type="button" class="close-button" (click)="closeCallback($event)">
+                    <i class="pi pi-times"></i>
+                </button>
                 <router-outlet></router-outlet>
             </div>
         </ng-template>
