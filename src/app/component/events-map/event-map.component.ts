@@ -34,7 +34,6 @@ export class EventMapComponent implements OnInit {
     readonly mapId = "eventsMap";
     readonly initialZoom = 1;
     readonly defaultMapCenterLonLat = [3.162845, 46.990896];
-    //minimum distance allowed between markers before grouping into cluster
     readonly minDistanceInPixelsBetweenClusters = 32;
     readonly distanceInPixelAroundMarker = 3;
     readonly mapAnimationDuration = 1000;
