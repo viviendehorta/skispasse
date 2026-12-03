@@ -131,6 +131,7 @@ export class EventMapComponent implements OnInit {
     }
 
     private refreshMarkerStyles(selectedEventId: string | null) {
+        //do not remove the unused selectedEventId parameter: it makes the effect track the selection. Without it, markers are no longer highlighted
         this.eventMarkersLayer.changed();
     }
 
