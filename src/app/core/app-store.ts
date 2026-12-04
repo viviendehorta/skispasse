@@ -9,7 +9,7 @@ import {EventCreation} from "../model/event-creation.model";
 import {EventDetail} from "../model/event-detail.model";
 import {LonLat} from "../model/lonlat.model";
 import {EventService} from "./service/event.service";
-import {ToastMessageService} from "./service/toast-message.service";
+import {ToastMessageService} from "../design-system/toast/toast-message.service";
 
 const {selectRouteParam, selectQueryParam, selectUrl} = getRouterSelectors();
 

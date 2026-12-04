@@ -1,4 +1,4 @@
-import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy, output} from '@angular/core';
 import {VgBufferingModule} from "@videogular/ngx-videogular/buffering";
 import {VgControlsModule} from "@videogular/ngx-videogular/controls";
 import {VgCoreModule} from "@videogular/ngx-videogular/core";
@@ -18,5 +18,6 @@ import {VgOverlayPlayModule} from "@videogular/ngx-videogular/overlay-play";
 export class VideoPlayerComponent {
 
     @Input() videoUrl: string;
-    @Input() contentType: string;
+
+    readonly ready = output<void>();
 }

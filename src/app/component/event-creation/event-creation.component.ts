@@ -1,21 +1,22 @@
 import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
 import {Store} from "@ngrx/store";
-import {ButtonDirective} from "primeng/button";
-import {FileSelectEvent, FileUpload} from "primeng/fileupload";
-import {InputText} from "primeng/inputtext";
-import {Select} from "primeng/select";
 import {appActions, appFeature} from "../../core/app-store";
+import {DsButtonComponent} from "../../design-system/button/ds-button.component";
+import {DsFileUploadComponent} from "../../design-system/file-upload/ds-file-upload.component";
+import {DsInputTextComponent} from "../../design-system/input-text/ds-input-text.component";
+import {DsSelectOption} from "../../design-system/select/ds-select-option.model";
+import {DsSelectComponent} from "../../design-system/select/ds-select.component";
 
 @Component({
     templateUrl: "./event-creation.component.html",
     styleUrls: ["event-creation.component.scss"],
     imports: [
         ReactiveFormsModule,
-        InputText,
-        Select,
-        FileUpload,
-        ButtonDirective,
+        DsInputTextComponent,
+        DsSelectComponent,
+        DsFileUploadComponent,
+        DsButtonComponent,
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
     providers: []
@@ -42,10 +43,12 @@ export class EventCreationComponent {
     readonly categoryControl = new FormControl<string | null>(null, {
         validators: Validators.required
     });
-    readonly latitudeControl = new FormControl<number | null>(this.location?.latitude ?? null, {
+    readonly latitudeControl = new FormControl<string>(this.location?.latitude.toString() ?? "", {
+        nonNullable: true,
         validators: Validators.required
     });
-    readonly longitudeControl = new FormControl<number | null>(this.location?.longitude ?? null, {
+    readonly longitudeControl = new FormControl<string>(this.location?.longitude.toString() ?? "", {
+        nonNullable: true,
         validators: Validators.required
     });
     readonly creationForm = new FormGroup({
@@ -57,7 +60,7 @@ export class EventCreationComponent {
         longitude: this.longitudeControl,
     });
 
-    categoryValues: { label: string, value: string | null }[] = [
+    categoryValues: DsSelectOption<string | null>[] = [
         {
             label: "-",
             value: null
@@ -110,15 +113,15 @@ export class EventCreationComponent {
                     city: this.cityControl.value,
                     country: this.countryControl.value,
                     category: this.categoryControl.value!!,
-                    longitude: this.longitudeControl.value!!,
-                    latitude: this.latitudeControl.value!!,
+                    longitude: Number(this.longitudeControl.value),
+                    latitude: Number(this.latitudeControl.value),
                     mediaFile: this.mediaFile
                 }
             }));
         }
     }
 
-    protected onSelect(fileSelectionEvent: FileSelectEvent) {
-        this.mediaFile = fileSelectionEvent.files[0];
+    protected onSelect(file: File | null) {
+        this.mediaFile = file;
     }
 }

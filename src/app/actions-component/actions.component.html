@@ -1,10 +1,4 @@
 <div class="actions">
-    <button pButton type="button" (click)="toggleSelectingLocation()" [disabled]="isEventCreationDisabled()">
-        <i class="pi pi-plus"></i>
-        Évènement
-    </button>
-    <button pButton type="button" (click)="exportEvents()" [disabled]="isRunningExport">
-        <i class="pi pi-file-export"></i>
-        Export
-    </button>
+    <ds-button icon="pi pi-plus" label="Évènement" (click)="toggleSelectingLocation()" [disabled]="isEventCreationDisabled()"></ds-button>
+    <ds-button icon="pi pi-file-export" label="Export" (click)="exportEvents()" [disabled]="isRunningExport"></ds-button>
 </div>

@@ -1,14 +1,14 @@
 import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {Store} from "@ngrx/store";
 import exportFromJSON from "export-from-json";
-import {ButtonDirective} from "primeng/button";
+import {DsButtonComponent} from "../design-system/button/ds-button.component";
 import {appActions, appFeature} from "../core/app-store";
 import {EventInfo} from "../model/event-info.model";
 
 @Component({
     selector: 'actions',
     imports: [
-        ButtonDirective
+        DsButtonComponent
     ],
     templateUrl: './actions.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,

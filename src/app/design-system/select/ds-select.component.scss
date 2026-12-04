@@ -1,0 +1,22 @@
+select {
+  width: 100%;
+  font-family: inherit;
+  font-size: var(--p-form-field-font-size);
+  padding-block: var(--p-form-field-padding-y);
+  padding-inline: var(--p-form-field-padding-x);
+  border: 1px solid var(--p-form-field-border-color);
+  border-radius: var(--p-form-field-border-radius);
+  color: var(--p-form-field-color);
+  background: var(--p-form-field-background);
+
+  &:enabled:hover {
+    border-color: var(--p-form-field-hover-border-color);
+  }
+
+  &:enabled:focus {
+    border-color: var(--p-form-field-focus-border-color);
+    box-shadow: var(--p-form-field-focus-ring-shadow);
+    outline: var(--p-form-field-focus-ring-width) var(--p-form-field-focus-ring-style) var(--p-form-field-focus-ring-color);
+    outline-offset: var(--p-form-field-focus-ring-offset);
+  }
+}

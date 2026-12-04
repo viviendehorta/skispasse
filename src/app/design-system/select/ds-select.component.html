@@ -1,0 +1,5 @@
+<select [formControl]="control()">
+    @for (option of options(); track option.value) {
+        <option [ngValue]="option.value">{{ option.label }}</option>
+    }
+</select>

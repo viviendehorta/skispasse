@@ -3,19 +3,19 @@
         <!--title-->
         <div class="field">
             <label [for]="titleInput">Titre</label>
-            <input #titleInput type="text" pInputText [formControl]="titleControl"/>
+            <ds-input-text #titleInput [control]="titleControl"></ds-input-text>
         </div>
 
         <div class="city-country">
             <!--city-->
             <div class="city field">
                 <label [for]="cityInput">Ville</label>
-                <input #cityInput type="text" pInputText [formControl]="cityControl"/>
+                <ds-input-text #cityInput [control]="cityControl"></ds-input-text>
             </div>
             <!--country-->
             <div class="country field">
                 <label [for]="countryInput">Pays</label>
-                <input #countryInput type="text" pInputText [formControl]="countryControl"/>
+                <ds-input-text #countryInput [control]="countryControl"></ds-input-text>
             </div>
         </div>
 
@@ -23,42 +23,35 @@
             <!--category-->
             <div class="category field">
                 <label [for]="categoryInput">Catégorie</label>
-                <p-select #categoryInput
-                          [formControl]="categoryControl"
-                          [options]="categoryValues"
-                          optionLabel="label"
-                          optionValue="value">
-                </p-select>
+                <ds-select #categoryInput
+                           [control]="categoryControl"
+                           [options]="categoryValues">
+                </ds-select>
             </div>
 
             <!--latitude-->
             <div class="latitude field">
                 <label [for]="latitudeInput">Latitude</label>
-                <input #latitudeInput type="text" pInputText [formControl]="latitudeControl"/>
+                <ds-input-text #latitudeInput [control]="latitudeControl"></ds-input-text>
             </div>
 
             <!--longitude-->
             <div class="longitude field">
                 <label [for]="longitudeInput">Longitude</label>
-                <input #longitudeInput type="text" pInputText [formControl]="longitudeControl"/>
+                <ds-input-text #longitudeInput [control]="longitudeControl"></ds-input-text>
             </div>
         </div>
 
-        <p-fileupload
+        <ds-file-upload
                 class="file-upload"
                 accept="image/jpeg,video/mp4"
-                mode="advanced"
                 [maxFileSize]="100000000"
-                [showCancelButton]="false"
-                [showUploadButton]="false"
                 chooseLabel="Sélectionner l'image ou la vidéo"
-                (onSelect)="onSelect($event)">
-        </p-fileupload>
+                (fileSelected)="onSelect($event)">
+        </ds-file-upload>
 
         <div class="action-bar">
-            <button pButton type="submit" [disabled]="isAddingEvent()">
-                <label>Valider</label>
-            </button>
+            <ds-button type="submit" label="Valider" [disabled]="isAddingEvent()"></ds-button>
         </div>
     </form>
 </div>

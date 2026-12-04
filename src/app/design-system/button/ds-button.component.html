@@ -1,0 +1,6 @@
+<button pButton [type]="type()" [disabled]="disabled()" [iconOnly]="!label()">
+    @if (icon()) {
+        <i [class]="icon()"></i>
+    }
+    {{ label() }}
+</button>
