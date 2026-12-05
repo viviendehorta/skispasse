@@ -5,7 +5,7 @@
     <div class="filters">
         <sk-filter label="Zone géographique">
             <ds-checkbox-list [options]="geographicAreas()"
-                                  (checkedValuesChange)="checkedGeographicAreas.set($event)">
+                                  (checkedValuesChange)="filterByGeographicAreas($event)">
             </ds-checkbox-list>
         </sk-filter>
         <sk-filter label="Catégories"></sk-filter>

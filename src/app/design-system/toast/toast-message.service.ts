@@ -10,17 +10,21 @@ export class ToastMessageService {
     }
 
     displayError(message: string, lifeTimeInMillis: number = this.defaultLifeTimeInMillis): void {
-        this.messageService.add({
-            detail: message,
-            severity: "error",
-            life: lifeTimeInMillis
-        });
+        this.addMessage(message, "error", lifeTimeInMillis);
     }
 
     displaySuccess(message: string, lifeTimeInMillis: number = this.defaultLifeTimeInMillis): void {
+        this.addMessage(message, "success", lifeTimeInMillis);
+    }
+
+    displayInfo(message: string, lifeTimeInMillis: number = this.defaultLifeTimeInMillis): void {
+        this.addMessage(message, "info", lifeTimeInMillis);
+    }
+
+    private addMessage(message: string, severity: "error" | "success" | "info", lifeTimeInMillis: number = this.defaultLifeTimeInMillis): void {
         this.messageService.add({
             detail: message,
-            severity: "success",
+            severity: severity,
             life: lifeTimeInMillis
         });
     }

@@ -1,4 +1,6 @@
-import {ChangeDetectionStrategy, Component, computed, signal} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, inject, signal} from '@angular/core';
+import {Store} from "@ngrx/store";
+import {appActions, appFeature} from "../../core/app-store";
 import {DsButtonComponent} from "../../design-system/button/ds-button.component";
 import {DsCheckboxListComponent} from "../../design-system/multi-select-list/ds-checkbox-list.component";
 import {DsMultiSelectListOption} from "../../design-system/multi-select-list/ds-multi-select-list-option.model";
@@ -16,11 +18,11 @@ import {FilterComponent} from "./filter/filter.component";
     changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class FiltersComponent {
+    private readonly appStore = inject(Store);
     protected readonly isOpen = signal(true);
-    protected readonly checkedGeographicAreas = signal<string[]>(["MONDE"]);
+    private readonly checkedGeographicAreas = this.appStore.selectSignal(appFeature.selectGeographicAreaFilter);
     protected readonly geographicAreas = computed<DsMultiSelectListOption[]>(() =>
         [
-            {label: "Monde", value: "MONDE"},
             {label: "France", value: "FRANCE"},
             {label: "Brésil", value: "BRESIL"},
             {label: "Chine", value: "CHINE"},
@@ -29,5 +31,9 @@ export class FiltersComponent {
 
     protected toggle() {
         this.isOpen.update(isOpen => !isOpen);
+    }
+
+    protected filterByGeographicAreas(geographicAreas: string[]) {
+        this.appStore.dispatch(appActions.setGeographicAreaFilter({geographicAreas}));
     }
 }

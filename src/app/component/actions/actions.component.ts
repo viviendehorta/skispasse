@@ -3,6 +3,7 @@ import {Store} from "@ngrx/store";
 import exportFromJSON from "export-from-json";
 import {DsButtonComponent} from "../../design-system/button/ds-button.component";
 import {appActions, appFeature} from "../../core/app-store";
+import {ToastMessageService} from "../../design-system/toast/toast-message.service";
 import {EventInfo} from "../../model/event-info.model";
 
 @Component({
@@ -18,12 +19,13 @@ export class ActionsComponent {
     protected isRunningExport: boolean = false;
 
     private readonly appStore = inject(Store);
+    private readonly toastMessageService = inject(ToastMessageService);
     protected readonly isEventCreationDisabled = this.appStore.selectSignal(appFeature.selectIsContentPanelOpen);
     private readonly events = this.appStore.selectSignal(appFeature.selectEvents);
 
     protected toggleSelectingLocation() {
-
         this.appStore.dispatch(appActions.toggleSelectingLocation());
+        this.toastMessageService.displayInfo("Cliquez sur la carte à l'emplacement de l'évènement à créer.");
     }
 
     protected exportEvents() {

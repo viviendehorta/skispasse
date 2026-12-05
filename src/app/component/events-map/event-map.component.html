@@ -1,10 +1,1 @@
-@if (isAddingEvent()) {
-  <div>Adding event...</div>
-}
-@if (isLoadingEvents()) {
-  <div>Loading events...</div>
-}
-@if (isSelectingLocation()) {
-  <div>Selecting location...</div>
-}
 <div [id]="mapId" class="events-map" [ngClass]="{'isSelectingLocation': isSelectingLocation()}"></div>

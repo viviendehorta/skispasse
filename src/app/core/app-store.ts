@@ -1,10 +1,10 @@
 import {inject} from "@angular/core";
 import {Actions, createEffect, ofType} from "@ngrx/effects";
-import {createActionGroup, createFeature, createReducer, createSelector, emptyProps, on, props} from "@ngrx/store";
+import {createActionGroup, createFeature, createReducer, createSelector, emptyProps, on, props, Store} from "@ngrx/store";
 import {produce} from "immer";
 import {Router} from "@angular/router";
 import {getRouterSelectors, routerNavigatedAction} from "@ngrx/router-store";
-import {catchError, concatMap, filter, map, of, switchMap, tap} from "rxjs";
+import {catchError, concatMap, filter, map, of, switchMap, tap, withLatestFrom} from "rxjs";
 import {EventCreation} from "../model/event-creation.model";
 import {EventDetail} from "../model/event-detail.model";
 import {LonLat} from "../model/lonlat.model";
@@ -15,6 +15,7 @@ const {selectRouteParam, selectQueryParam, selectUrl} = getRouterSelectors();
 
 export interface AppState {
     events: EventDetail[],
+    geographicAreaFilter: string[],
     isAddingEvent: boolean,
     isLoadingEvents: boolean,
     isSelectingLocation: boolean,
@@ -22,6 +23,7 @@ export interface AppState {
 
 const initialState: AppState = {
     events: [],
+    geographicAreaFilter: [],
     isAddingEvent: false,
     isLoadingEvents: false,
     isSelectingLocation: false,
@@ -39,6 +41,8 @@ export const appActions = createActionGroup({
         loadEventsFailure: emptyProps(),
 
         toggleSelectingLocation: emptyProps(),
+
+        setGeographicAreaFilter: props<{ geographicAreas: string[] }>(),
     },
 });
 
@@ -92,6 +96,11 @@ export const appFeature = createFeature({
                 isSelectingLocation: !state.isSelectingLocation
             };
         }),
+        on(appActions.setGeographicAreaFilter, (state, {geographicAreas}) => {
+            return produce(state, draft => {
+                draft.geographicAreaFilter = geographicAreas;
+            });
+        }),
     ),
     extraSelectors: ({selectEvents}) => ({
         selectIsContentPanelOpen: createSelector(
@@ -138,16 +147,27 @@ const addEventEffect = createEffect(
 );
 
 const loadEventsEffect = createEffect(
-    (actions$ = inject(Actions), eventService = inject(EventService)) => {
+    (actions$ = inject(Actions), store = inject(Store), eventService = inject(EventService)) => {
         return actions$.pipe(
             ofType(appActions.loadEvents),
-            switchMap(() => eventService.listEvents().pipe(
+            withLatestFrom(store.select(appFeature.selectGeographicAreaFilter)),
+            switchMap(([, geographicAreas]) => eventService.listEvents(geographicAreas).pipe(
                 map(events => appActions.loadEventsSuccess({events: events})),
                 catchError((error) => {
                     console.error(error);
                     return of(appActions.loadEventsFailure());
                 })
             ))
+        );
+    },
+    {functional: true}
+);
+
+const reloadEventsOnFilterChangeEffect = createEffect(
+    (actions$ = inject(Actions)) => {
+        return actions$.pipe(
+            ofType(appActions.setGeographicAreaFilter),
+            map(() => appActions.loadEvents())
         );
     },
     {functional: true}
@@ -187,6 +207,7 @@ const navigateHomeAfterAddEventEffect = createEffect(
 export const appEffects = {
     addEventEffect,
     loadEventsEffect,
+    reloadEventsOnFilterChangeEffect,
     addEventFailureToastEffect,
     loadEventsFailureToastEffect,
     navigateHomeAfterAddEventEffect
