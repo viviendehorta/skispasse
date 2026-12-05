@@ -5,16 +5,20 @@
   top: 1vh;
   left: 1vw;
   align-items: start;
+}
 
-  .filters-toggle-btn {
-  }
+.filters {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+  padding: 0.6rem;
+  background-color: colors.$light-background;
+}
 
-  .filters {
-    margin-top: 0.6rem;
-    display: flex;
-    flex-direction: column;
-    row-gap: 1rem;
-    padding: 0.6rem;
-    background-color: colors.$light-background;
+::ng-deep.filter-countries {
+  .options {
+    max-height: 60vh;
+    overflow-y: auto;
   }
 }

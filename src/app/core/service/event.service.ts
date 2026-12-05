@@ -10,9 +10,9 @@ export class EventService {
 
     http = inject(HttpClient);
 
-    listEvents(geographicAreas: string[]): Observable<EventDetail[]> {
+    listEvents(countries: string[]): Observable<EventDetail[]> {
         return this.http.get<any[]>(`${EVENT_URL}/list`, {
-            params: {"geographic-area": geographicAreas}
+            params: {countries}
         }).pipe(
             map(rawEvents => rawEvents.map(rawEvent => {
                     return this.toEventDetail(rawEvent);

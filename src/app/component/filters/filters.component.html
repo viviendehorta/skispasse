@@ -3,9 +3,9 @@
 </div>
 @if (isOpen()) {
     <div class="filters">
-        <sk-filter label="Zone géographique">
-            <ds-checkbox-list [options]="geographicAreas()"
-                                  (checkedValuesChange)="filterByGeographicAreas($event)">
+        <sk-filter class="filter-countries" label="Pays">
+            <ds-checkbox-list [options]="countryOptions()"
+                                  (checkedValuesChange)="filterByCountries($event)">
             </ds-checkbox-list>
         </sk-filter>
         <sk-filter label="Catégories"></sk-filter>

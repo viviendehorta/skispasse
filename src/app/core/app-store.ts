@@ -5,9 +5,11 @@ import {produce} from "immer";
 import {Router} from "@angular/router";
 import {getRouterSelectors, routerNavigatedAction} from "@ngrx/router-store";
 import {catchError, concatMap, filter, map, of, switchMap, tap, withLatestFrom} from "rxjs";
+import {Country} from "../model/country.model";
 import {EventCreation} from "../model/event-creation.model";
 import {EventDetail} from "../model/event-detail.model";
 import {LonLat} from "../model/lonlat.model";
+import {CountryService} from "./service/country.service";
 import {EventService} from "./service/event.service";
 import {ToastMessageService} from "../design-system/toast/toast-message.service";
 
@@ -15,7 +17,8 @@ const {selectRouteParam, selectQueryParam, selectUrl} = getRouterSelectors();
 
 export interface AppState {
     events: EventDetail[],
-    geographicAreaFilter: string[],
+    countries: Country[],
+    countryFilter: string[],
     isAddingEvent: boolean,
     isLoadingEvents: boolean,
     isSelectingLocation: boolean,
@@ -23,7 +26,8 @@ export interface AppState {
 
 const initialState: AppState = {
     events: [],
-    geographicAreaFilter: [],
+    countries: [],
+    countryFilter: [],
     isAddingEvent: false,
     isLoadingEvents: false,
     isSelectingLocation: false,
@@ -40,9 +44,13 @@ export const appActions = createActionGroup({
         loadEventsSuccess: props<{ events: EventDetail[] }>(),
         loadEventsFailure: emptyProps(),
 
+        loadCountries: emptyProps(),
+        loadCountriesSuccess: props<{ countries: Country[] }>(),
+        loadCountriesFailure: emptyProps(),
+
         toggleSelectingLocation: emptyProps(),
 
-        setGeographicAreaFilter: props<{ geographicAreas: string[] }>(),
+        setCountryFilter: props<{ countries: string[] }>(),
     },
 });
 
@@ -96,9 +104,14 @@ export const appFeature = createFeature({
                 isSelectingLocation: !state.isSelectingLocation
             };
         }),
-        on(appActions.setGeographicAreaFilter, (state, {geographicAreas}) => {
+        on(appActions.loadCountriesSuccess, (state, {countries}) => {
             return produce(state, draft => {
-                draft.geographicAreaFilter = geographicAreas;
+                draft.countries = countries;
+            });
+        }),
+        on(appActions.setCountryFilter, (state, {countries}) => {
+            return produce(state, draft => {
+                draft.countryFilter = countries;
             });
         }),
     ),
@@ -150,8 +163,8 @@ const loadEventsEffect = createEffect(
     (actions$ = inject(Actions), store = inject(Store), eventService = inject(EventService)) => {
         return actions$.pipe(
             ofType(appActions.loadEvents),
-            withLatestFrom(store.select(appFeature.selectGeographicAreaFilter)),
-            switchMap(([, geographicAreas]) => eventService.listEvents(geographicAreas).pipe(
+            withLatestFrom(store.select(appFeature.selectCountryFilter)),
+            switchMap(([, countries]) => eventService.listEvents(countries).pipe(
                 map(events => appActions.loadEventsSuccess({events: events})),
                 catchError((error) => {
                     console.error(error);
@@ -163,10 +176,26 @@ const loadEventsEffect = createEffect(
     {functional: true}
 );
 
+const loadCountriesEffect = createEffect(
+    (actions$ = inject(Actions), countryService = inject(CountryService)) => {
+        return actions$.pipe(
+            ofType(appActions.loadCountries),
+            switchMap(() => countryService.listCountries().pipe(
+                map(countries => appActions.loadCountriesSuccess({countries})),
+                catchError((error) => {
+                    console.error(error);
+                    return of(appActions.loadCountriesFailure());
+                })
+            ))
+        );
+    },
+    {functional: true}
+);
+
 const reloadEventsOnFilterChangeEffect = createEffect(
     (actions$ = inject(Actions)) => {
         return actions$.pipe(
-            ofType(appActions.setGeographicAreaFilter),
+            ofType(appActions.setCountryFilter),
             map(() => appActions.loadEvents())
         );
     },
@@ -193,6 +222,16 @@ const loadEventsFailureToastEffect = createEffect(
     {functional: true, dispatch: false}
 );
 
+const loadCountriesFailureToastEffect = createEffect(
+    (actions$ = inject(Actions), toastMessageService = inject(ToastMessageService)) => {
+        return actions$.pipe(
+            ofType(appActions.loadCountriesFailure),
+            tap(() => toastMessageService.displayError("Erreur de chargement des pays."))
+        );
+    },
+    {functional: true, dispatch: false}
+);
+
 const navigateHomeAfterAddEventEffect = createEffect(
     (actions$ = inject(Actions), router = inject(Router)) => {
         return actions$.pipe(
@@ -207,8 +246,10 @@ const navigateHomeAfterAddEventEffect = createEffect(
 export const appEffects = {
     addEventEffect,
     loadEventsEffect,
+    loadCountriesEffect,
     reloadEventsOnFilterChangeEffect,
     addEventFailureToastEffect,
     loadEventsFailureToastEffect,
+    loadCountriesFailureToastEffect,
     navigateHomeAfterAddEventEffect
 };

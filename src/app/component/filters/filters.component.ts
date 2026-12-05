@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, computed, inject, signal} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, inject, OnInit, signal} from '@angular/core';
 import {Store} from "@ngrx/store";
 import {appActions, appFeature} from "../../core/app-store";
 import {DsButtonComponent} from "../../design-system/button/ds-button.component";
@@ -17,23 +17,28 @@ import {FilterComponent} from "./filter/filter.component";
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class FiltersComponent {
+export class FiltersComponent implements OnInit {
     private readonly appStore = inject(Store);
     protected readonly isOpen = signal(true);
-    private readonly checkedGeographicAreas = this.appStore.selectSignal(appFeature.selectGeographicAreaFilter);
-    protected readonly geographicAreas = computed<DsMultiSelectListOption[]>(() =>
-        [
-            {label: "France", value: "FRANCE"},
-            {label: "Brésil", value: "BRESIL"},
-            {label: "Chine", value: "CHINE"},
-        ].map(area => ({...area, checked: this.checkedGeographicAreas().includes(area.value)})),
+    private readonly countries = this.appStore.selectSignal(appFeature.selectCountries);
+    private readonly checkedCountries = this.appStore.selectSignal(appFeature.selectCountryFilter);
+    protected readonly countryOptions = computed<DsMultiSelectListOption[]>(() =>
+        this.countries().map(country => ({
+            label: country.labelFr,
+            value: country.code,
+            checked: this.checkedCountries().includes(country.code),
+        })),
     );
+
+    ngOnInit() {
+        this.appStore.dispatch(appActions.loadCountries());
+    }
 
     protected toggle() {
         this.isOpen.update(isOpen => !isOpen);
     }
 
-    protected filterByGeographicAreas(geographicAreas: string[]) {
-        this.appStore.dispatch(appActions.setGeographicAreaFilter({geographicAreas}));
+    protected filterByCountries(countries: string[]) {
+        this.appStore.dispatch(appActions.setCountryFilter({countries}));
     }
 }
