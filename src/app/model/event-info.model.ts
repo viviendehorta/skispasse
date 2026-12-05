@@ -6,9 +6,9 @@ export interface EventInfo {
     location: LonLat
     media: EventMedia
     categoryId: string
-    created: Date
+    created: string
     address: string
-    eventDate: Date
+    eventDate: string
     city: string,
     country: string
 }

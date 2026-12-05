@@ -18,7 +18,7 @@
       <p class="info-group">
         <span class="city">{{eventDetail.city}}, </span>
         <span class="country">{{eventDetail.country}}, </span>
-        <span class="event-date">{{formattedDate()}}</span>
+        <span class="event-date">{{eventDetail.eventDate | date:'dd/MM/yyyy'}}</span>
       </p>
     </div>
   </div>

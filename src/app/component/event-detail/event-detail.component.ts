@@ -1,6 +1,6 @@
 import {ChangeDetectionStrategy, Component, computed, inject, linkedSignal} from '@angular/core';
+import {DatePipe} from "@angular/common";
 import {Store} from "@ngrx/store";
-import moment from "moment";
 import {appFeature} from "../../core/app-store";
 import {EventDetail} from "../../model/event-detail.model";
 import {VideoPlayerComponent} from "./video-player/video-player.component";
@@ -10,8 +10,9 @@ import {VideoPlayerComponent} from "./video-player/video-player.component";
     styleUrls: ["./event-detail.component.scss"],
     templateUrl: "./event-detail.component.html",
     imports: [
-    VideoPlayerComponent
-],
+        DatePipe,
+        VideoPlayerComponent,
+    ],
     changeDetection: ChangeDetectionStrategy.Eager,
     providers: []
 })
@@ -68,8 +69,4 @@ export class EventDetailComponent {
     readonly categoryLabel = computed(() =>
         this.categoryValues.find(c => c.value === this.lastSelectedEventDetail()?.categoryId)?.label || "No category"
     );
-    readonly formattedDate = computed(() => {
-        const eventDetail = this.lastSelectedEventDetail();
-        return eventDetail ? moment(eventDetail.eventDate).format("DD/MM/YYYY") : "";
-    });
 }
