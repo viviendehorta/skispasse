@@ -1,4 +1,4 @@
-$default-background-color: #efefef;
+@use "colors";
 
 @keyframes drawer-enter {
   from {
@@ -17,7 +17,7 @@ $default-background-color: #efefef;
   display: flex;
   flex-direction: column;
   align-items: end;
-  background-color: $default-background-color;
+  background-color: colors.$light-background;
   color: var(--p-overlay-modal-color);
   border-radius: 6px;
   border-inline-start: 1px solid var(--p-overlay-modal-border-color);

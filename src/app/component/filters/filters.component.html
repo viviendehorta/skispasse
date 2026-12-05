@@ -1,9 +1,13 @@
-<div class="filters-toggle">
+<div class="filters-toggle-btn">
     <ds-button icon="pi pi-filter" label="Filtres" (click)="toggle()"></ds-button>
 </div>
 @if (isOpen()) {
     <div class="filters">
-        <sk-filter label="Zone géographique"></sk-filter>
+        <sk-filter label="Zone géographique">
+            <ds-checkbox-list [options]="geographicAreas()"
+                                  (checkedValuesChange)="checkedGeographicAreas.set($event)">
+            </ds-checkbox-list>
+        </sk-filter>
         <sk-filter label="Catégories"></sk-filter>
         <sk-filter label="Dates"></sk-filter>
     </div>

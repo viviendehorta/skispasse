@@ -36,6 +36,9 @@
                             "node_modules/ol/ol.css",
                             "src/style/styles.scss"
                         ],
+                        "stylePreprocessorOptions": {
+                            "includePaths": ["src/style"]
+                        },
                         "scripts": [],
                         "browser": "src/main.ts"
                     },

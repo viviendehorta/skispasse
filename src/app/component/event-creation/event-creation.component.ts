@@ -60,7 +60,7 @@ export class EventCreationComponent {
         longitude: this.longitudeControl,
     });
 
-    categoryValues: DsSelectOption<string | null>[] = [
+    categoryValues: DsSelectOption[] = [
         {
             label: "-",
             value: null

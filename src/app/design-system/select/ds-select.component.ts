@@ -11,7 +11,7 @@ import {DsSelectOption} from "./ds-select-option.model";
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class DsSelectComponent<T> {
-    readonly options = input.required<DsSelectOption<T>[]>();
-    readonly control = input.required<FormControl<T>>();
+export class DsSelectComponent {
+    readonly options = input.required<DsSelectOption[]>();
+    readonly control = input.required<FormControl<string | null>>();
 }

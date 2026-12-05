@@ -2,22 +2,7 @@
   height: 100vh;
   display: block;
 
-  $top-actions-height: 4rem;
-
   .app {
     position: relative;
-
-    actions {
-      position: absolute;
-      top: 1vh;
-      right: 1vw;
-      height: $top-actions-height;
-    }
-
-    sk-filters {
-      position: absolute;
-      top: 1vh;
-      left: 1vw;
-    }
   }
 }

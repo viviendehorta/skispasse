@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}

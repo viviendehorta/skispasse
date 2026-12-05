@@ -1,6 +1,12 @@
-.actions {
-  background-color: transparent;
-  display: flex;
-  align-items: center;
-  column-gap: 1rem;
+:host {
+  position: absolute;
+  top: 1vh;
+  right: 1vw;
+
+  .actions {
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    column-gap: 1rem;
+  }
 }

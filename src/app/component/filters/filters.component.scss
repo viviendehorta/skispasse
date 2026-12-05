@@ -1,24 +1,20 @@
+@use "colors";
+
 :host {
-  display: flex;
-  flex-direction: column;
+  position: absolute;
+  top: 1vh;
+  left: 1vw;
   align-items: start;
-}
 
-.filters-toggle {
-  height: 4rem;
-  display: flex;
-  align-items: center;
-}
+  .filters-toggle-btn {
+  }
 
-.filters {
-  display: flex;
-  flex-direction: column;
-  row-gap: 1rem;
-  min-width: 16rem;
-  max-height: 80vh;
-  overflow-y: auto;
-  padding: 1rem;
-  background-color: #efefef;
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  .filters {
+    margin-top: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+    padding: 0.6rem;
+    background-color: colors.$light-background;
+  }
 }

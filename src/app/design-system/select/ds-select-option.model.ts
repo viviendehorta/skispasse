@@ -1,4 +1,4 @@
-export interface DsSelectOption<T> {
+export interface DsSelectOption {
     label: string;
-    value: T;
+    value: string | null;
 }
