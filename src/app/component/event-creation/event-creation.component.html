@@ -15,7 +15,10 @@
             <!--country-->
             <div class="country field">
                 <label [for]="countryInput">Pays</label>
-                <ds-input-text #countryInput [control]="countryControl"></ds-input-text>
+                <ds-select #countryInput
+                           [control]="countryControl"
+                           [options]="countryOptions()">
+                </ds-select>
             </div>
         </div>
 

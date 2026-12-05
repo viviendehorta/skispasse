@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, inject} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
 import {Store} from "@ngrx/store";
 import {appActions, appFeature} from "../../core/app-store";
@@ -36,8 +36,7 @@ export class EventCreationComponent {
         nonNullable: true,
         validators: Validators.required
     });
-    readonly countryControl = new FormControl<string>("", {
-        nonNullable: true,
+    readonly countryControl = new FormControl<string | null>(null, {
         validators: Validators.required
     });
     readonly categoryControl = new FormControl<string | null>(null, {
@@ -103,6 +102,12 @@ export class EventCreationComponent {
         }
     ];
 
+    private readonly countries = this.appStore.selectSignal(appFeature.selectCountries);
+    protected readonly countryOptions = computed<DsSelectOption[]>(() => [
+        {label: "-", value: null},
+        ...this.countries().map(country => ({label: country.labelFr, value: country.code})),
+    ]);
+
     mediaFile: File | null = null;
 
     protected onSubmit() {
@@ -111,7 +116,7 @@ export class EventCreationComponent {
                 eventCreation: {
                     title: this.titleControl.value,
                     city: this.cityControl.value,
-                    country: this.countryControl.value,
+                    country: this.countryControl.value!!,
                     category: this.categoryControl.value!!,
                     longitude: Number(this.longitudeControl.value),
                     latitude: Number(this.latitudeControl.value),
