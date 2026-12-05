@@ -1,12 +1,5 @@
 @use "colors";
 
-@keyframes drawer-enter {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.95);
-  }
-}
-
 .drawer {
   position: absolute;
   top: 50%;
@@ -22,10 +15,6 @@
   border-radius: 6px;
   border-inline-start: 1px solid var(--p-overlay-modal-border-color);
   box-shadow: var(--p-overlay-modal-shadow);
-
-  &.drawer-enter {
-    animation: drawer-enter 200ms ease-out;
-  }
 
   .close-button ::ng-deep .p-button {
     $button-padding: 10px;

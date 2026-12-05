@@ -68,17 +68,8 @@ export class EventDetailComponent {
     readonly categoryLabel = computed(() =>
         this.categoryValues.find(c => c.value === this.lastSelectedEventDetail()?.categoryId)?.label || "No category"
     );
-    private readonly mediaUrl = computed(() => this.lastSelectedEventDetail()?.media.url);
-    protected readonly isMediaReady = linkedSignal({
-        source: this.mediaUrl,
-        computation: () => false,
-    });
     readonly formattedDate = computed(() => {
         const eventDetail = this.lastSelectedEventDetail();
         return eventDetail ? moment(eventDetail.eventDate).format("DD/MM/YYYY") : "";
     });
-
-    protected onMediaReady(): void {
-        this.isMediaReady.set(true);
-    }
 }

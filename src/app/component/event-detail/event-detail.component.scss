@@ -1,32 +1,8 @@
-@keyframes media-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
 .event-detail {
   height: 100%;
   display: flex;
   flex-direction: column;
   padding: 0 1rem;
-
-  &:not(.media-ready) {
-    .media-view {
-      position: absolute;
-      width: 0;
-      height: 0;
-      overflow: hidden;
-      visibility: hidden;
-    }
-
-    .info {
-      display: none;
-    }
-  }
-
-  &.media-ready {
-    animation: media-fade-in 200ms ease-out;
-  }
 
   .media-view {
     flex: 1;

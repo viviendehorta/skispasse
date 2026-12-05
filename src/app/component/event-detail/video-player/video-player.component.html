@@ -27,8 +27,6 @@
 
     <video #videoElement [vgMedia]="$any(videoElement)" [vgMaster]="true"
            preload="auto" crossorigin
-           [src]="videoUrl"
-           (loadedmetadata)="ready.emit()"
-           (error)="ready.emit()">
+           [src]="videoUrl">
     </video>
 </vg-player>
