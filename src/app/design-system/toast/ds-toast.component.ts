@@ -10,5 +10,4 @@ import {Toast} from "primeng/toast";
     changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class DsToastComponent {
-    readonly position = input<"top-center">("top-center");
 }
