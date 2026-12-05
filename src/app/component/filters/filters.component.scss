@@ -14,11 +14,12 @@
   row-gap: 1rem;
   padding: 0.6rem;
   background-color: colors.$light-background;
+  width: 18vw;
 }
 
 ::ng-deep.filter-countries {
   .options {
-    max-height: 60vh;
+    max-height: 32vh;
     overflow-y: auto;
   }
 }
