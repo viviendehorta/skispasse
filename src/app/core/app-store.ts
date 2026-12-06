@@ -20,9 +20,9 @@ const {selectRouteParam, selectQueryParam, selectUrl} = getRouterSelectors();
 export interface AppState {
     events: EventDetail[],
     countries: Country[],
-    countryFilter: string[],
+    countryCodeFilter: string[],
     categories: Category[],
-    categoryFilter: string[],
+    categoryCodeFilter: string[],
     isAddingEvent: boolean,
     isLoadingEvents: boolean,
     isSelectingLocation: boolean,
@@ -31,9 +31,9 @@ export interface AppState {
 const initialState: AppState = {
     events: [],
     countries: [],
-    countryFilter: [],
+    countryCodeFilter: [],
     categories: [],
-    categoryFilter: [],
+    categoryCodeFilter: [],
     isAddingEvent: false,
     isLoadingEvents: false,
     isSelectingLocation: false,
@@ -60,8 +60,8 @@ export const appActions = createActionGroup({
 
         toggleSelectingLocation: emptyProps(),
 
-        setCountryFilter: props<{ countries: string[] }>(),
-        setCategoryFilter: props<{ categories: string[] }>(),
+        setCountryFilter: props<{ countryCodes: string[] }>(),
+        setCategoryFilter: props<{ categoryCodes: string[] }>(),
     },
 });
 
@@ -120,9 +120,9 @@ export const appFeature = createFeature({
                 draft.countries = countries;
             });
         }),
-        on(appActions.setCountryFilter, (state, {countries}) => {
+        on(appActions.setCountryFilter, (state, {countryCodes}) => {
             return produce(state, draft => {
-                draft.countryFilter = countries;
+                draft.countryCodeFilter = countryCodes;
             });
         }),
         on(appActions.loadCategoriesSuccess, (state, {categories}) => {
@@ -130,24 +130,24 @@ export const appFeature = createFeature({
                 draft.categories = categories;
             });
         }),
-        on(appActions.setCategoryFilter, (state, {categories}) => {
+        on(appActions.setCategoryFilter, (state, {categoryCodes}) => {
             return produce(state, draft => {
-                draft.categoryFilter = categories;
+                draft.categoryCodeFilter = categoryCodes;
             });
         }),
     ),
-    extraSelectors: ({selectEvents, selectCountries, selectCountryFilter, selectCategoryFilter}) => ({
+    extraSelectors: ({selectEvents, selectCountries, selectCountryCodeFilter, selectCategoryCodeFilter}) => ({
         selectIsContentPanelOpen: createSelector(
             selectUrl,
             (url): boolean => !!url && url !== "/"
         ),
         selectFilteredEvents: createSelector(
             selectEvents,
-            selectCountryFilter,
-            selectCategoryFilter,
-            (events, countryFilter, categoryFilter): EventDetail[] => events
-                .filter(event => !countryFilter.length || countryFilter.includes(event.countryCode))
-                .filter(event => !categoryFilter.length || (!!event.categoryCode && categoryFilter.includes(event.categoryCode)))
+            selectCountryCodeFilter,
+            selectCategoryCodeFilter,
+            (events, countryCodeFilter, categoryCodeFilter): EventDetail[] => events
+                .filter(event => !countryCodeFilter.length || countryCodeFilter.includes(event.countryCode))
+                .filter(event => !categoryCodeFilter.length || (!!event.categoryCode && categoryCodeFilter.includes(event.categoryCode)))
         ),
         selectEventCountries: createSelector(
             selectCountries,
