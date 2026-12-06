@@ -24,7 +24,6 @@ export interface AppState {
     categories: Category[],
     categoryCodeFilter: string[],
     isAddingEvent: boolean,
-    isLoadingEvents: boolean,
     isSelectingLocation: boolean,
 }
 
@@ -35,7 +34,6 @@ const initialState: AppState = {
     categories: [],
     categoryCodeFilter: [],
     isAddingEvent: false,
-    isLoadingEvents: false,
     isSelectingLocation: false,
 };
 
@@ -80,27 +78,15 @@ export const appFeature = createFeature({
                 draft.isAddingEvent = false;
             });
         }),
-        on(appActions.loadEvents, (state, {}) => {
-            return produce(state, draft => {
-                draft.isLoadingEvents = true;
-            });
-        }),
         on(appActions.loadEventsSuccess, (state, {events}) => {
             return produce(state, draft => {
                 draft.events = events;
-                draft.isLoadingEvents = false;
             });
         }),
         on(appActions.addEventFailure, (state) => {
             return {
                 ...state,
                 isAddingEvent: false
-            };
-        }),
-        on(appActions.loadEventsFailure, (state) => {
-            return {
-                ...state,
-                isLoadingEvents: false
             };
         }),
         on(routerNavigatedAction, (state) => {
