@@ -13,6 +13,11 @@
                               (checkedValuesChange)="filterByCategories($event)">
             </ds-checkbox-list>
         </sk-filter>
-        <sk-filter label="Dates"></sk-filter>
+        <sk-filter label="Dates">
+            <div class="date-range">
+                <ds-date-field isHorizontalField label="Début" [value]="startDate()" [max]="endDate()" (valueChange)="filterByStartDate($event)"></ds-date-field>
+                <ds-date-field isHorizontalField label="Fin" [value]="endDate()" [min]="startDate()" (valueChange)="filterByEndDate($event)"></ds-date-field>
+            </div>
+        </sk-filter>
     </div>
 }

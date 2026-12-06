@@ -1,4 +1,5 @@
 import {inject} from "@angular/core";
+import {formatDate} from "@angular/common";
 import {Actions, createEffect, ofType} from "@ngrx/effects";
 import {createActionGroup, createFeature, createReducer, createSelector, emptyProps, on, props} from "@ngrx/store";
 import {produce} from "immer";
@@ -23,6 +24,8 @@ export interface AppState {
     countryCodeFilter: string[],
     categories: Category[],
     categoryCodeFilter: string[],
+    startDateFilter: string | null,
+    endDateFilter: string | null,
     isEventCreationPending: boolean,
     isSelectingLocation: boolean,
 }
@@ -33,6 +36,8 @@ const initialState: AppState = {
     countryCodeFilter: [],
     categories: [],
     categoryCodeFilter: [],
+    startDateFilter: null,
+    endDateFilter: null,
     isEventCreationPending: false,
     isSelectingLocation: false,
 };
@@ -60,6 +65,8 @@ export const appActions = createActionGroup({
 
         setCountryFilter: props<{ countryCodes: string[] }>(),
         setCategoryFilter: props<{ categoryCodes: string[] }>(),
+        setStartDateFilter: props<{ startDate: string | null }>(),
+        setEndDateFilter: props<{ endDate: string | null }>(),
     },
 });
 
@@ -121,8 +128,18 @@ export const appFeature = createFeature({
                 draft.categoryCodeFilter = categoryCodes;
             });
         }),
+        on(appActions.setStartDateFilter, (state, {startDate}) => {
+            return produce(state, draft => {
+                draft.startDateFilter = startDate;
+            });
+        }),
+        on(appActions.setEndDateFilter, (state, {endDate}) => {
+            return produce(state, draft => {
+                draft.endDateFilter = endDate;
+            });
+        }),
     ),
-    extraSelectors: ({selectEvents, selectCountries, selectCountryCodeFilter, selectCategoryCodeFilter}) => ({
+    extraSelectors: ({selectEvents, selectCountries, selectCountryCodeFilter, selectCategoryCodeFilter, selectStartDateFilter, selectEndDateFilter}) => ({
         selectIsContentPanelOpen: createSelector(
             selectUrl,
             (url): boolean => !!url && url !== "/"
@@ -131,9 +148,15 @@ export const appFeature = createFeature({
             selectEvents,
             selectCountryCodeFilter,
             selectCategoryCodeFilter,
-            (events, countryCodeFilter, categoryCodeFilter): EventDetail[] => events
+            selectStartDateFilter,
+            selectEndDateFilter,
+            (events, countryCodeFilter, categoryCodeFilter, startDateFilter, endDateFilter): EventDetail[] => events
                 .filter(event => !countryCodeFilter.length || countryCodeFilter.includes(event.countryCode))
                 .filter(event => !categoryCodeFilter.length || (!!event.categoryCode && categoryCodeFilter.includes(event.categoryCode)))
+                .filter(event => {
+                    const eventDay = formatDate(event.eventDate, "yyyy-MM-dd", "en");
+                    return (!startDateFilter || eventDay >= startDateFilter) && (!endDateFilter || eventDay <= endDateFilter);
+                })
         ),
         selectEventCountries: createSelector(
             selectCountries,

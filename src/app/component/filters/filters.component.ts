@@ -4,6 +4,7 @@ import {appActions, appFeature} from "../../core/app-store";
 import {DsButtonComponent} from "../../design-system/button/ds-button.component";
 import {DsCheckboxListComponent} from "../../design-system/multi-select-list/ds-checkbox-list.component";
 import {DsMultiSelectListOption} from "../../design-system/multi-select-list/ds-multi-select-list-option.model";
+import {DsDateFieldComponent} from "../../design-system/date-field/ds-date-field.component";
 import {FilterComponent} from "./filter/filter.component";
 
 @Component({
@@ -14,6 +15,7 @@ import {FilterComponent} from "./filter/filter.component";
         DsButtonComponent,
         FilterComponent,
         DsCheckboxListComponent,
+        DsDateFieldComponent,
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -40,6 +42,8 @@ export class FiltersComponent implements OnInit {
             });
         }),
     );
+    protected readonly startDate = this.appStore.selectSignal(appFeature.selectStartDateFilter);
+    protected readonly endDate = this.appStore.selectSignal(appFeature.selectEndDateFilter);
 
     ngOnInit() {
         this.appStore.dispatch(appActions.loadCountries());
@@ -56,5 +60,13 @@ export class FiltersComponent implements OnInit {
 
     protected filterByCategories(categoryCodes: string[]) {
         this.appStore.dispatch(appActions.setCategoryFilter({categoryCodes}));
+    }
+
+    protected filterByStartDate(startDate: string | null) {
+        this.appStore.dispatch(appActions.setStartDateFilter({startDate}));
+    }
+
+    protected filterByEndDate(endDate: string | null) {
+        this.appStore.dispatch(appActions.setEndDateFilter({endDate}));
     }
 }
