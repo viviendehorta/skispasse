@@ -12,6 +12,8 @@ Pas de mixins SCSS ni de fichiers SCSS partagés (tokens, surcharges, thème) : 
 - la palette de couleurs src/style/colors.scss, importée dans un composant avec `@use 'colors';` ;
 - les mixins de src/style/mixins.scss (par exemple `small-shadow`), importés avec `@use 'mixins';` et appelés avec `@include mixins.xxx;`. On n'y ajoute un mixin qu'après validation.
 
+Ne relance les tests (et le build) que pour les modifications qui le nécessitent vraiment : pas pour un renommage ou une suppression de champ qui n'impacte qu'un seul fichier, par exemple.
+
 ## Styles
 
 Ces règles s'appliquent à tout CSS/SCSS écrit ou modifié, pas seulement à la création d'un composant.

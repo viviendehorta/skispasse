@@ -1,5 +1,5 @@
 <div class="event-creation">
-    <form [formGroup]="creationForm" (submit)="onSubmit()">
+    <form [formGroup]="eventCreationForm" (submit)="onSubmit()">
         <!--title-->
         <div class="field">
             <label [for]="titleInput">Titre</label>
@@ -54,7 +54,7 @@
         </ds-file-upload>
 
         <div class="action-bar">
-            <ds-button type="submit" label="Valider" [disabled]="isAddingEvent()"></ds-button>
+            <ds-button type="submit" label="Valider" [disabled]="isEventCreationPending()"></ds-button>
         </div>
     </form>
 </div>

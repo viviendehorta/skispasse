@@ -32,7 +32,7 @@ export class EventService {
         };
     }
 
-    createEvent(eventCreation: EventCreation): Observable<EventDetail> {
+    submitEventCreation(eventCreation: EventCreation): Observable<EventDetail> {
         const {mediaFile, ...eventData} = eventCreation;
         const formData = new FormData();
         formData.append("event_data", new Blob([JSON.stringify(eventData)], {type: "application/json"}));

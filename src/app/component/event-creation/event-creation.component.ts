@@ -24,7 +24,7 @@ import {DsSelectComponent} from "../../design-system/select/ds-select.component"
 export class EventCreationComponent {
     private readonly appStore = inject(Store);
 
-    protected readonly isAddingEvent = this.appStore.selectSignal(appFeature.selectIsAddingEvent);
+    protected readonly isEventCreationPending = this.appStore.selectSignal(appFeature.selectIsEventCreationPending);
 
     private readonly location = this.appStore.selectSignal(appFeature.selectLocationForEventCreation)();
 
@@ -50,7 +50,7 @@ export class EventCreationComponent {
         nonNullable: true,
         validators: Validators.required
     });
-    readonly creationForm = new FormGroup({
+    readonly eventCreationForm = new FormGroup({
         title: this.titleControl,
         city: this.cityControl,
         country: this.countryControl,
@@ -74,8 +74,8 @@ export class EventCreationComponent {
     mediaFile: File | null = null;
 
     protected onSubmit() {
-        if (this.creationForm.valid && this.mediaFile) {
-            this.appStore.dispatch(appActions.addEvent({
+        if (this.eventCreationForm.valid && this.mediaFile) {
+            this.appStore.dispatch(appActions.submitEventCreation({
                 eventCreation: {
                     title: this.titleControl.value,
                     city: this.cityControl.value,

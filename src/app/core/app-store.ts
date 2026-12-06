@@ -23,7 +23,7 @@ export interface AppState {
     countryCodeFilter: string[],
     categories: Category[],
     categoryCodeFilter: string[],
-    isAddingEvent: boolean,
+    isEventCreationPending: boolean,
     isSelectingLocation: boolean,
 }
 
@@ -33,16 +33,16 @@ const initialState: AppState = {
     countryCodeFilter: [],
     categories: [],
     categoryCodeFilter: [],
-    isAddingEvent: false,
+    isEventCreationPending: false,
     isSelectingLocation: false,
 };
 
 export const appActions = createActionGroup({
     source: 'Map',
     events: {
-        addEvent: props<{ eventCreation: EventCreation }>(),
-        addEventSuccess: props<{ eventDetail: EventDetail }>(),
-        addEventFailure: props<{ title: string }>(),
+        submitEventCreation: props<{ eventCreation: EventCreation }>(),
+        submitEventCreationSuccess: props<{ eventDetail: EventDetail }>(),
+        submitEventCreationFailure: props<{ title: string }>(),
 
         loadEvents: emptyProps(),
         loadEventsSuccess: props<{ events: EventDetail[] }>(),
@@ -67,15 +67,15 @@ export const appFeature = createFeature({
     name: 'App',
     reducer: createReducer(
         initialState,
-        on(appActions.addEvent, (state, {}) => {
+        on(appActions.submitEventCreation, (state, {}) => {
             return produce(state, draft => {
-                draft.isAddingEvent = true;
+                draft.isEventCreationPending = true;
             });
         }),
-        on(appActions.addEventSuccess, (state, {eventDetail}) => {
+        on(appActions.submitEventCreationSuccess, (state, {eventDetail}) => {
             return produce(state, draft => {
                 draft.events = [...state.events, eventDetail];
-                draft.isAddingEvent = false;
+                draft.isEventCreationPending = false;
             });
         }),
         on(appActions.loadEventsSuccess, (state, {events}) => {
@@ -83,10 +83,10 @@ export const appFeature = createFeature({
                 draft.events = events;
             });
         }),
-        on(appActions.addEventFailure, (state) => {
+        on(appActions.submitEventCreationFailure, (state) => {
             return {
                 ...state,
-                isAddingEvent: false
+                isEventCreationPending: false
             };
         }),
         on(routerNavigatedAction, (state) => {
@@ -164,15 +164,15 @@ export const appFeature = createFeature({
     }),
 });
 
-const addEventEffect = createEffect(
+const submitEventCreationEffect = createEffect(
     (actions$ = inject(Actions), eventService = inject(EventService)) => {
         return actions$.pipe(
-            ofType(appActions.addEvent),
-            concatMap(({eventCreation}) => eventService.createEvent(eventCreation).pipe(
-                map(eventDetail => appActions.addEventSuccess({eventDetail: eventDetail})),
+            ofType(appActions.submitEventCreation),
+            concatMap(({eventCreation}) => eventService.submitEventCreation(eventCreation).pipe(
+                map(eventDetail => appActions.submitEventCreationSuccess({eventDetail: eventDetail})),
                 catchError((error) => {
                     console.error(error);
-                    return of(appActions.addEventFailure({title: eventCreation.title}));
+                    return of(appActions.submitEventCreationFailure({title: eventCreation.title}));
                 })
             ))
         );
@@ -228,10 +228,10 @@ const loadCategoriesEffect = createEffect(
     {functional: true}
 );
 
-const addEventFailureToastEffect = createEffect(
+const submitEventCreationFailureToastEffect = createEffect(
     (actions$ = inject(Actions), toastMessageService = inject(ToastMessageService)) => {
         return actions$.pipe(
-            ofType(appActions.addEventFailure),
+            ofType(appActions.submitEventCreationFailure),
             tap(({title}) => toastMessageService.displayError(`Erreur de création de l'évènement "${title}".`))
         );
     },
@@ -268,10 +268,10 @@ const loadCategoriesFailureToastEffect = createEffect(
     {functional: true, dispatch: false}
 );
 
-const navigateHomeAfterAddEventEffect = createEffect(
+const navigateHomeAfterEventCreationEffect = createEffect(
     (actions$ = inject(Actions), router = inject(Router)) => {
         return actions$.pipe(
-            ofType(appActions.addEventSuccess),
+            ofType(appActions.submitEventCreationSuccess),
             filter(() => router.url.startsWith("/event-creation")),
             tap(() => router.navigate([""]))
         );
@@ -280,13 +280,13 @@ const navigateHomeAfterAddEventEffect = createEffect(
 );
 
 export const appEffects = {
-    addEventEffect,
+    submitEventCreationEffect,
     loadEventsEffect,
     loadCountriesEffect,
     loadCategoriesEffect,
-    addEventFailureToastEffect,
+    submitEventCreationFailureToastEffect,
     loadEventsFailureToastEffect,
     loadCountriesFailureToastEffect,
     loadCategoriesFailureToastEffect,
-    navigateHomeAfterAddEventEffect
+    navigateHomeAfterEventCreationEffect
 };
