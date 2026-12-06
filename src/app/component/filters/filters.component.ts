@@ -20,7 +20,7 @@ import {FilterComponent} from "./filter/filter.component";
 export class FiltersComponent implements OnInit {
     private readonly appStore = inject(Store);
     protected readonly isOpen = signal(true);
-    private readonly countries = this.appStore.selectSignal(appFeature.selectCountries);
+    private readonly countries = this.appStore.selectSignal(appFeature.selectEventCountries);
     private readonly checkedCountries = this.appStore.selectSignal(appFeature.selectCountryFilter);
     protected readonly countryOptions = computed<DsMultiSelectListOption[]>(() =>
         this.countries().map(country => ({
@@ -29,9 +29,21 @@ export class FiltersComponent implements OnInit {
             checked: this.checkedCountries().includes(country.code),
         })),
     );
+    private readonly categories = this.appStore.selectSignal(appFeature.selectCategories);
+    private readonly checkedCategories = this.appStore.selectSignal(appFeature.selectCategoryFilter);
+    protected readonly categoryOptions = computed<DsMultiSelectListOption[]>(() =>
+        this.categories().map(category => {
+            return ({
+                label: category.labelFr,
+                value: category.code,
+                checked: this.checkedCategories().includes(category.code),
+            });
+        }),
+    );
 
     ngOnInit() {
         this.appStore.dispatch(appActions.loadCountries());
+        this.appStore.dispatch(appActions.loadCategories());
     }
 
     protected toggle() {
@@ -40,5 +52,9 @@ export class FiltersComponent implements OnInit {
 
     protected filterByCountries(countries: string[]) {
         this.appStore.dispatch(appActions.setCountryFilter({countries}));
+    }
+
+    protected filterByCategories(categories: string[]) {
+        this.appStore.dispatch(appActions.setCategoryFilter({categories}));
     }
 }

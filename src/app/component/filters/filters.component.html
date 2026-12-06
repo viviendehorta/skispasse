@@ -8,7 +8,11 @@
                                   (checkedValuesChange)="filterByCountries($event)">
             </ds-checkbox-list>
         </sk-filter>
-        <sk-filter label="Catégories"></sk-filter>
+        <sk-filter label="Catégories">
+            <ds-checkbox-list [options]="categoryOptions()"
+                              (checkedValuesChange)="filterByCategories($event)">
+            </ds-checkbox-list>
+        </sk-filter>
         <sk-filter label="Dates"></sk-filter>
     </div>
 }

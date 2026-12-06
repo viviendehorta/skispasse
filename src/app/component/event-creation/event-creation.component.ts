@@ -59,48 +59,11 @@ export class EventCreationComponent {
         longitude: this.longitudeControl,
     });
 
-    categoryValues: DsSelectOption[] = [
-        {
-            label: "-",
-            value: null
-        },
-        {
-            label: "Crime environnemental",
-            value: "CRIME_ENVIRONNEMENTAL"
-        },
-        {
-            label: "Crise climatique",
-            value: "CRISE_CLIMATIQUE"
-        },
-        {
-            label: "Délinquance financière",
-            value: "DELINQUANCE_FINANCIERE"
-        },
-        {
-            label: "Droits humains",
-            value: "DROITS_HUMAINS"
-        },
-        {
-            label: "Santé publique",
-            value: "SANTE_PUBLIQUE"
-        },
-        {
-            label: "Secret défense",
-            value: "SECRET_DEFENSE"
-        },
-        {
-            label: "Sécurité alimentaire",
-            value: "SECURITE_ALIMENTAIRE"
-        },
-        {
-            label: "Violences sexuelles",
-            value: "VIOLENCES_SEXUELLES"
-        },
-        {
-            label: "Évènementiel",
-            value: "EVENEMENTIEL"
-        }
-    ];
+    private readonly categories = this.appStore.selectSignal(appFeature.selectCategories);
+    protected readonly categoryOptions = computed<DsSelectOption[]>(() => [
+        {label: "-", value: null},
+        ...this.categories().map(category => ({label: category.labelFr, value: category.code})),
+    ]);
 
     private readonly countries = this.appStore.selectSignal(appFeature.selectCountries);
     protected readonly countryOptions = computed<DsSelectOption[]>(() => [

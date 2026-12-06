@@ -1,14 +1,16 @@
 import {inject} from "@angular/core";
 import {Actions, createEffect, ofType} from "@ngrx/effects";
-import {createActionGroup, createFeature, createReducer, createSelector, emptyProps, on, props, Store} from "@ngrx/store";
+import {createActionGroup, createFeature, createReducer, createSelector, emptyProps, on, props} from "@ngrx/store";
 import {produce} from "immer";
 import {Router} from "@angular/router";
 import {getRouterSelectors, routerNavigatedAction} from "@ngrx/router-store";
-import {catchError, concatMap, filter, map, of, switchMap, tap, withLatestFrom} from "rxjs";
+import {catchError, concatMap, filter, map, of, switchMap, tap} from "rxjs";
+import {Category} from "../model/category.model";
 import {Country} from "../model/country.model";
 import {EventCreation} from "../model/event-creation.model";
 import {EventDetail} from "../model/event-detail.model";
 import {LonLat} from "../model/lonlat.model";
+import {CategoryService} from "./service/category.service";
 import {CountryService} from "./service/country.service";
 import {EventService} from "./service/event.service";
 import {ToastMessageService} from "../design-system/toast/toast-message.service";
@@ -19,6 +21,8 @@ export interface AppState {
     events: EventDetail[],
     countries: Country[],
     countryFilter: string[],
+    categories: Category[],
+    categoryFilter: string[],
     isAddingEvent: boolean,
     isLoadingEvents: boolean,
     isSelectingLocation: boolean,
@@ -28,6 +32,8 @@ const initialState: AppState = {
     events: [],
     countries: [],
     countryFilter: [],
+    categories: [],
+    categoryFilter: [],
     isAddingEvent: false,
     isLoadingEvents: false,
     isSelectingLocation: false,
@@ -48,9 +54,14 @@ export const appActions = createActionGroup({
         loadCountriesSuccess: props<{ countries: Country[] }>(),
         loadCountriesFailure: emptyProps(),
 
+        loadCategories: emptyProps(),
+        loadCategoriesSuccess: props<{ categories: Category[] }>(),
+        loadCategoriesFailure: emptyProps(),
+
         toggleSelectingLocation: emptyProps(),
 
         setCountryFilter: props<{ countries: string[] }>(),
+        setCategoryFilter: props<{ categories: string[] }>(),
     },
 });
 
@@ -114,11 +125,35 @@ export const appFeature = createFeature({
                 draft.countryFilter = countries;
             });
         }),
+        on(appActions.loadCategoriesSuccess, (state, {categories}) => {
+            return produce(state, draft => {
+                draft.categories = categories;
+            });
+        }),
+        on(appActions.setCategoryFilter, (state, {categories}) => {
+            return produce(state, draft => {
+                draft.categoryFilter = categories;
+            });
+        }),
     ),
-    extraSelectors: ({selectEvents}) => ({
+    extraSelectors: ({selectEvents, selectCountries, selectCountryFilter, selectCategoryFilter}) => ({
         selectIsContentPanelOpen: createSelector(
             selectUrl,
             (url): boolean => !!url && url !== "/"
+        ),
+        selectFilteredEvents: createSelector(
+            selectEvents,
+            selectCountryFilter,
+            selectCategoryFilter,
+            (events, countryFilter, categoryFilter): EventDetail[] => events
+                .filter(event => !countryFilter.length || countryFilter.includes(event.countryCode))
+                .filter(event => !categoryFilter.length || (!!event.categoryCode && categoryFilter.includes(event.categoryCode)))
+        ),
+        selectEventCountries: createSelector(
+            selectCountries,
+            selectEvents,
+            (countries, events): Country[] =>
+                countries.filter(country => events.some(event => event.countryCode === country.code))
         ),
         selectSelectedEventDetail: createSelector(
             selectEvents,
@@ -147,7 +182,7 @@ const addEventEffect = createEffect(
     (actions$ = inject(Actions), eventService = inject(EventService)) => {
         return actions$.pipe(
             ofType(appActions.addEvent),
-            concatMap(({eventCreation}) => eventService.addEvent(eventCreation).pipe(
+            concatMap(({eventCreation}) => eventService.createEvent(eventCreation).pipe(
                 map(eventDetail => appActions.addEventSuccess({eventDetail: eventDetail})),
                 catchError((error) => {
                     console.error(error);
@@ -160,11 +195,10 @@ const addEventEffect = createEffect(
 );
 
 const loadEventsEffect = createEffect(
-    (actions$ = inject(Actions), store = inject(Store), eventService = inject(EventService)) => {
+    (actions$ = inject(Actions), eventService = inject(EventService)) => {
         return actions$.pipe(
             ofType(appActions.loadEvents),
-            withLatestFrom(store.select(appFeature.selectCountryFilter)),
-            switchMap(([, countries]) => eventService.listEvents(countries).pipe(
+            switchMap(() => eventService.listEvents().pipe(
                 map(events => appActions.loadEventsSuccess({events: events})),
                 catchError((error) => {
                     console.error(error);
@@ -192,11 +226,17 @@ const loadCountriesEffect = createEffect(
     {functional: true}
 );
 
-const reloadEventsOnFilterChangeEffect = createEffect(
-    (actions$ = inject(Actions)) => {
+const loadCategoriesEffect = createEffect(
+    (actions$ = inject(Actions), categoryService = inject(CategoryService)) => {
         return actions$.pipe(
-            ofType(appActions.setCountryFilter),
-            map(() => appActions.loadEvents())
+            ofType(appActions.loadCategories),
+            switchMap(() => categoryService.listCategories().pipe(
+                map(categories => appActions.loadCategoriesSuccess({categories})),
+                catchError((error) => {
+                    console.error(error);
+                    return of(appActions.loadCategoriesFailure());
+                })
+            ))
         );
     },
     {functional: true}
@@ -232,6 +272,16 @@ const loadCountriesFailureToastEffect = createEffect(
     {functional: true, dispatch: false}
 );
 
+const loadCategoriesFailureToastEffect = createEffect(
+    (actions$ = inject(Actions), toastMessageService = inject(ToastMessageService)) => {
+        return actions$.pipe(
+            ofType(appActions.loadCategoriesFailure),
+            tap(() => toastMessageService.displayError("Erreur de chargement des catégories."))
+        );
+    },
+    {functional: true, dispatch: false}
+);
+
 const navigateHomeAfterAddEventEffect = createEffect(
     (actions$ = inject(Actions), router = inject(Router)) => {
         return actions$.pipe(
@@ -247,9 +297,10 @@ export const appEffects = {
     addEventEffect,
     loadEventsEffect,
     loadCountriesEffect,
-    reloadEventsOnFilterChangeEffect,
+    loadCategoriesEffect,
     addEventFailureToastEffect,
     loadEventsFailureToastEffect,
     loadCountriesFailureToastEffect,
+    loadCategoriesFailureToastEffect,
     navigateHomeAfterAddEventEffect
 };

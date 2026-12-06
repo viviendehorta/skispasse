@@ -24,14 +24,24 @@
 
     .info-group {
       .title {
+        font-weight: 500;
+        font-size: 16px;
+        //color: #24262b;
       }
 
       .city {
-        color: #374151;
+        //font-weight: 500;
+        //color: #374151;
       }
 
       .country {
-        color: #374151;
+        //font-weight: 500;
+        //color: #374151;
+      }
+
+      .event-date {
+        //font-weight: 500;
+        //color: #374151;
       }
     }
   }

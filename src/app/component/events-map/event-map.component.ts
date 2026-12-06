@@ -44,7 +44,7 @@ export class EventMapComponent implements OnInit {
     protected readonly isSelectingLocation = this.appStore.selectSignal(appFeature.selectIsSelectingLocation);
     protected readonly isLoadingEvents = this.appStore.selectSignal(appFeature.selectIsLoadingEvents);
     protected readonly isAddingEvent = this.appStore.selectSignal(appFeature.selectIsAddingEvent);
-    private readonly events = this.appStore.selectSignal(appFeature.selectEvents);
+    private readonly events = this.appStore.selectSignal(appFeature.selectFilteredEvents);
     private readonly selectedEventDetail = this.appStore.selectSignal(appFeature.selectSelectedEventDetail);
     private readonly selectedEventId = computed(() => this.selectedEventDetail()?.id ?? null);
 

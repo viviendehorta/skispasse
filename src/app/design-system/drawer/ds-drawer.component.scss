@@ -1,4 +1,5 @@
 @use "colors";
+@use "mixins";
 
 .drawer {
   position: absolute;
@@ -11,10 +12,9 @@
   flex-direction: column;
   align-items: end;
   background-color: colors.$light-background;
-  color: var(--p-overlay-modal-color);
   border-radius: 6px;
   border-inline-start: 1px solid var(--p-overlay-modal-border-color);
-  box-shadow: var(--p-overlay-modal-shadow);
+  @include mixins.rounded-border-and-shadow;
 
   .close-button ::ng-deep .p-button {
     $button-padding: 10px;

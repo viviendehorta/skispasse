@@ -6,10 +6,10 @@ export interface EventDetail {
     title: string
     location: LonLat
     media: EventMedia
-    categoryId: string
+    categoryCode: string | null
     created: string
     address: string
     eventDate: string
     city: string,
-    country: string
+    countryCode: string
 }

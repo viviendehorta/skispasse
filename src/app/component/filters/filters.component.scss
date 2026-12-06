@@ -1,4 +1,5 @@
 @use "colors";
+@use "mixins";
 
 :host {
   position: absolute;
@@ -15,6 +16,7 @@
   padding: 0.6rem;
   background-color: colors.$light-background;
   width: 18vw;
+  @include mixins.rounded-border-and-shadow;
 }
 
 ::ng-deep.filter-countries {

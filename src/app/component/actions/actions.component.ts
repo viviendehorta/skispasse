@@ -21,7 +21,7 @@ export class ActionsComponent {
     private readonly appStore = inject(Store);
     private readonly toastMessageService = inject(ToastMessageService);
     protected readonly isEventCreationDisabled = this.appStore.selectSignal(appFeature.selectIsContentPanelOpen);
-    private readonly events = this.appStore.selectSignal(appFeature.selectEvents);
+    private readonly events = this.appStore.selectSignal(appFeature.selectFilteredEvents);
 
     protected toggleSelectingLocation() {
         this.appStore.dispatch(appActions.toggleSelectingLocation());
@@ -43,12 +43,12 @@ export class ActionsComponent {
             title: eventDetail.title,
             location: eventDetail.location,
             media: eventDetail.media,
-            categoryId: eventDetail.categoryId,
+            categoryCode: eventDetail.categoryCode,
             created: eventDetail.created,
             address: eventDetail.address,
             eventDate: eventDetail.eventDate,
             city: eventDetail.city,
-            country: eventDetail.country,
+            country: eventDetail.countryCode,
         }));
     }
 }

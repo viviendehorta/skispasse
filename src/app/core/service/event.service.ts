@@ -10,10 +10,8 @@ export class EventService {
 
     http = inject(HttpClient);
 
-    listEvents(countries: string[]): Observable<EventDetail[]> {
-        return this.http.get<any[]>(`${EVENT_URL}/list`, {
-            params: {countries}
-        }).pipe(
+    listEvents(): Observable<EventDetail[]> {
+        return this.http.get<any[]>(`${EVENT_URL}/list`).pipe(
             map(rawEvents => rawEvents.map(rawEvent => {
                     return this.toEventDetail(rawEvent);
                 })
@@ -24,6 +22,8 @@ export class EventService {
     private toEventDetail(rawEvent: any) {
         return {
             ...rawEvent,
+            countryCode: rawEvent.country,
+            categoryCode: rawEvent.category,
             media: {
                 type: rawEvent.mediaType,
                 contentType: rawEvent.mediaContentType,
@@ -32,7 +32,7 @@ export class EventService {
         };
     }
 
-    addEvent(eventCreation: EventCreation): Observable<EventDetail> {
+    createEvent(eventCreation: EventCreation): Observable<EventDetail> {
         const {mediaFile, ...eventData} = eventCreation;
         const formData = new FormData();
         formData.append("event_data", new Blob([JSON.stringify(eventData)], {type: "application/json"}));

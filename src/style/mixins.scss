@@ -1,0 +1,5 @@
+@mixin rounded-border-and-shadow {
+  box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  border-inline-start: 1px solid rgb(226, 232, 240);
+}

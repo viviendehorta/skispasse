@@ -12,7 +12,7 @@ html {
     margin: 0;
     overflow: hidden;
     font-size: $default-font-size;
-    color: black;
+    color: #2C2D2D;
 
     p {
       margin: 0;
@@ -20,6 +20,7 @@ html {
     }
 
     h2, h3, h4 {
+      margin: 0.2rem 0;
       font-weight: normal;
     }
 

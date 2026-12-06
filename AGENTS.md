@@ -8,7 +8,9 @@ Les composants de formulaire de l'application évitent d'implémenter ControlVal
 
 Pas de types génériques (composants, modèles, fonctions) : leur utilisation est une exception, demande confirmation avant d'en introduire un.
 
-Pas de mixins SCSS ni de fichiers SCSS partagés (tokens, surcharges, thème) : les styles d'un composant sont entièrement dans son propre fichier .scss, quitte à dupliquer. Seule exception : la palette de couleurs src/style/colors.scss, importée dans un composant avec `@use 'colors';`.
+Pas de mixins SCSS ni de fichiers SCSS partagés (tokens, surcharges, thème) : les styles d'un composant sont entièrement dans son propre fichier .scss, quitte à dupliquer. Seules exceptions :
+- la palette de couleurs src/style/colors.scss, importée dans un composant avec `@use 'colors';` ;
+- les mixins de src/style/mixins.scss (par exemple `small-shadow`), importés avec `@use 'mixins';` et appelés avec `@include mixins.xxx;`. On n'y ajoute un mixin qu'après validation.
 
 ## Styles
 
