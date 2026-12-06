@@ -1,4 +1,4 @@
-import {booleanAttribute, ChangeDetectionStrategy, Component, input, output} from "@angular/core";
+import {ChangeDetectionStrategy, Component, input, output} from "@angular/core";
 
 @Component({
     selector: "ds-date-field",
@@ -11,6 +11,9 @@ export class DsDateFieldComponent {
     readonly value = input.required<string | null>();
     readonly min = input<string | null>(null);
     readonly max = input<string | null>(null);
-    readonly isHorizontalField = input(false, {transform: booleanAttribute});
     readonly valueChange = output<string | null>();
+
+    protected changeValue(value: string) {
+        this.valueChange.emit(value || null);
+    }
 }

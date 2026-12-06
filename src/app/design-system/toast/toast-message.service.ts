@@ -4,7 +4,7 @@ import {MessageService} from "primeng/api";
 @Injectable({providedIn: "root"})
 export class ToastMessageService {
 
-    readonly defaultLifeTimeInMillis: number = 50000;
+    readonly defaultLifeTimeInMillis: number = 5000;
 
     constructor(private readonly messageService: MessageService) {
     }

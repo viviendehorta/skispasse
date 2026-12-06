@@ -1,3 +1,5 @@
+@use "colors";
+
 .filter {
   display: flex;
   flex-direction: column;
@@ -5,4 +7,8 @@
 
 .filter-title {
   margin: 0 0 .4rem;
+  border: 1px solid colors.$medium-background;
+  background: colors.$medium-background;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
 }

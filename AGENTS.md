@@ -2,6 +2,8 @@ N'ajoute pas de commentaire lorsque tu ajoutes du code : le code doit être suff
 
 Les templates des composants Angular sont toujours dans un fichier .html séparé (templateUrl), jamais directement dans le fichier .ts.
 
+Les templates ne contiennent pas de logique JavaScript. Sont autorisés uniquement les expressions simples : un appel de fonction ou de méthode (`toggle(option.value, checkbox.checked)`, `closed.emit()`, `checkedValues().includes(option.value)`), une comparaison, une négation (`!label()`) et une valeur par défaut avec `??` (`value() ?? ''`). Tout le reste (combinaison d'opérateurs comme `||` ou `&&`, ternaire, calcul, affectation, transformation de valeur avant un emit…) va dans une méthode ou un computed du composant. En cas de doute, demande une validation.
+
 Les styles des composants Angular sont toujours dans un fichier .scss séparé (styleUrl, avec :host pour les styles de l'élément hôte), jamais directement dans le fichier .ts (ni styles, ni host style).
 
 Les composants de formulaire de l'application évitent d'implémenter ControlValueAccessor. Si c'est vraiment nécessaire, demande confirmation.

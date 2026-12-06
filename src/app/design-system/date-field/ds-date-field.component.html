@@ -1,4 +1,4 @@
-<label class="field" [class.horizontal-field]="isHorizontalField()">
-    {{ label() }}
-    <input #input type="date" [value]="value() ?? ''" [min]="min() ?? ''" [max]="max() ?? ''" (change)="valueChange.emit(input.value || null)"/>
+<label class="field">
+    <div class="label">{{ label() }}</div>
+    <input #input type="date" [value]="value() ?? ''" [min]="min() ?? ''" [max]="max() ?? ''" (change)="changeValue(input.value)"/>
 </label>
