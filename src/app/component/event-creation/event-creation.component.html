@@ -47,9 +47,9 @@
 
         <ds-file-upload
                 class="file-upload"
-                accept="image/jpeg,video/mp4"
+                [accept]="acceptedMediaContentTypes()"
                 [maxFileSize]="100000000"
-                chooseLabel="Sélectionner l'image ou la vidéo"
+                chooseLabel="Sélectionner le fichier média"
                 (fileSelected)="onSelect($event)">
         </ds-file-upload>
 

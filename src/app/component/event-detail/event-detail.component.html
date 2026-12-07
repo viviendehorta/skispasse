@@ -1,10 +1,10 @@
 @if (lastSelectedEventDetail(); as eventDetail) {
   <div class="event-detail">
     <div class="media-view">
-      @if (eventDetail.media.type === 'VIDEO') {
+      @if (displayedMediaType() === 'VIDEO') {
         <sk-video-player videoUrl="{{eventDetail.media.url}}"></sk-video-player>
       }
-      @if (eventDetail.media.type === 'PHOTO') {
+      @if (displayedMediaType() === 'PHOTO') {
         <img
           class="event-image"
           src="{{eventDetail.media.url}}"

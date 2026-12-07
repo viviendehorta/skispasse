@@ -11,9 +11,11 @@ import {Country} from "../model/country.model";
 import {EventCreation} from "../model/event-creation.model";
 import {EventDetail} from "../model/event-detail.model";
 import {LonLat} from "../model/lonlat.model";
+import {MediaType} from "../model/media-type.model";
 import {CategoryService} from "./service/category.service";
 import {CountryService} from "./service/country.service";
 import {EventService} from "./service/event.service";
+import {MediaTypeService} from "./service/media-type.service";
 import {ToastMessageService} from "../design-system/toast/toast-message.service";
 
 const {selectRouteParam, selectQueryParam, selectUrl} = getRouterSelectors();
@@ -26,6 +28,7 @@ export interface AppState {
     categoryCodeFilter: string[],
     startDateFilter: string | null,
     endDateFilter: string | null,
+    mediaTypes: MediaType[],
     isEventCreationPending: boolean,
     isSelectingLocation: boolean,
 }
@@ -38,6 +41,7 @@ const initialState: AppState = {
     categoryCodeFilter: [],
     startDateFilter: null,
     endDateFilter: null,
+    mediaTypes: [],
     isEventCreationPending: false,
     isSelectingLocation: false,
 };
@@ -60,6 +64,10 @@ export const appActions = createActionGroup({
         loadCategories: emptyProps(),
         loadCategoriesSuccess: props<{ categories: Category[] }>(),
         loadCategoriesFailure: emptyProps(),
+
+        loadMediaTypes: emptyProps(),
+        loadMediaTypesSuccess: props<{ mediaTypes: MediaType[] }>(),
+        loadMediaTypesFailure: emptyProps(),
 
         toggleSelectingLocation: emptyProps(),
 
@@ -123,6 +131,11 @@ export const appFeature = createFeature({
                 draft.categories = categories;
             });
         }),
+        on(appActions.loadMediaTypesSuccess, (state, {mediaTypes}) => {
+            return produce(state, draft => {
+                draft.mediaTypes = mediaTypes;
+            });
+        }),
         on(appActions.setCategoryFilter, (state, {categoryCodes}) => {
             return produce(state, draft => {
                 draft.categoryCodeFilter = categoryCodes;
@@ -139,7 +152,7 @@ export const appFeature = createFeature({
             });
         }),
     ),
-    extraSelectors: ({selectEvents, selectCountries, selectCountryCodeFilter, selectCategoryCodeFilter, selectStartDateFilter, selectEndDateFilter}) => ({
+    extraSelectors: ({selectEvents, selectCountries, selectCountryCodeFilter, selectCategoryCodeFilter, selectStartDateFilter, selectEndDateFilter, selectMediaTypes}) => ({
         selectIsContentPanelOpen: createSelector(
             selectUrl,
             (url): boolean => !!url && url !== "/"
@@ -157,6 +170,14 @@ export const appFeature = createFeature({
                     const eventDay = formatDate(event.eventDate, "yyyy-MM-dd", "en");
                     return (!startDateFilter || eventDay >= startDateFilter) && (!endDateFilter || eventDay <= endDateFilter);
                 })
+        ),
+        selectMediaTypeCodes: createSelector(
+            selectMediaTypes,
+            (mediaTypes): string[] => mediaTypes.map(mediaType => mediaType.code)
+        ),
+        selectAcceptedMediaContentTypes: createSelector(
+            selectMediaTypes,
+            (mediaTypes): string => mediaTypes.flatMap(mediaType => mediaType.contentTypes).join(",")
         ),
         selectEventCountries: createSelector(
             selectCountries,
@@ -191,7 +212,7 @@ const submitEventCreationEffect = createEffect(
     (actions$ = inject(Actions), eventService = inject(EventService)) => {
         return actions$.pipe(
             ofType(appActions.submitEventCreation),
-            concatMap(({eventCreation}) => eventService.submitEventCreation(eventCreation).pipe(
+            concatMap(({eventCreation}) => eventService.createEvent(eventCreation).pipe(
                 map(eventDetail => appActions.submitEventCreationSuccess({eventDetail: eventDetail})),
                 catchError((error) => {
                     console.error(error);
@@ -251,6 +272,22 @@ const loadCategoriesEffect = createEffect(
     {functional: true}
 );
 
+const loadMediaTypesEffect = createEffect(
+    (actions$ = inject(Actions), mediaTypeService = inject(MediaTypeService)) => {
+        return actions$.pipe(
+            ofType(appActions.loadMediaTypes),
+            switchMap(() => mediaTypeService.listMediaTypes().pipe(
+                map(mediaTypes => appActions.loadMediaTypesSuccess({mediaTypes})),
+                catchError((error) => {
+                    console.error(error);
+                    return of(appActions.loadMediaTypesFailure());
+                })
+            ))
+        );
+    },
+    {functional: true}
+);
+
 const submitEventCreationFailureToastEffect = createEffect(
     (actions$ = inject(Actions), toastMessageService = inject(ToastMessageService)) => {
         return actions$.pipe(
@@ -291,6 +328,16 @@ const loadCategoriesFailureToastEffect = createEffect(
     {functional: true, dispatch: false}
 );
 
+const loadMediaTypesFailureToastEffect = createEffect(
+    (actions$ = inject(Actions), toastMessageService = inject(ToastMessageService)) => {
+        return actions$.pipe(
+            ofType(appActions.loadMediaTypesFailure),
+            tap(() => toastMessageService.displayError("Erreur de chargement des types de médias."))
+        );
+    },
+    {functional: true, dispatch: false}
+);
+
 const navigateHomeAfterEventCreationEffect = createEffect(
     (actions$ = inject(Actions), router = inject(Router)) => {
         return actions$.pipe(
@@ -307,9 +354,11 @@ export const appEffects = {
     loadEventsEffect,
     loadCountriesEffect,
     loadCategoriesEffect,
+    loadMediaTypesEffect,
     submitEventCreationFailureToastEffect,
     loadEventsFailureToastEffect,
     loadCountriesFailureToastEffect,
     loadCategoriesFailureToastEffect,
+    loadMediaTypesFailureToastEffect,
     navigateHomeAfterEventCreationEffect
 };

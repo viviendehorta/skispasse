@@ -24,6 +24,11 @@ export class EventDetailComponent {
         source: this.selectedEventDetail,
         computation: (selectedEvent, previous) => selectedEvent ?? previous?.value ?? null
     });
+    private readonly mediaTypeCodes = this.appStore.selectSignal(appFeature.selectMediaTypeCodes);
+    readonly displayedMediaType = computed(() => {
+        const mediaType = this.lastSelectedEventDetail()?.media.type;
+        return mediaType && this.mediaTypeCodes().includes(mediaType) ? mediaType : null;
+    });
     private readonly countries = this.appStore.selectSignal(appFeature.selectCountries);
     readonly countryLabel = computed(() => {
         const countryCode = this.lastSelectedEventDetail()?.countryCode;

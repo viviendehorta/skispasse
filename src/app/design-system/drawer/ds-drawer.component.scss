@@ -17,8 +17,7 @@
   @include mixins.rounded-border-and-shadow;
 
   .close-button ::ng-deep .p-button {
-    $button-padding: 10px;
-    padding: $button-padding;
+    padding: 8px;
     background-color: transparent;
     width: unset;
     color: #777;

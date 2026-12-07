@@ -71,6 +71,8 @@ export class EventCreationComponent {
         ...this.countries().map(country => ({label: country.labelFr, value: country.code})),
     ]);
 
+    protected readonly acceptedMediaContentTypes = this.appStore.selectSignal(appFeature.selectAcceptedMediaContentTypes);
+
     mediaFile: File | null = null;
 
     protected onSubmit() {

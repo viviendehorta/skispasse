@@ -11,7 +11,7 @@ import {FileSelectEvent, FileUpload} from "primeng/fileupload";
     changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class DsFileUploadComponent {
-    readonly accept = input<"image/jpeg,video/mp4">();
+    readonly accept = input<string>();
     readonly maxFileSize = input<number>();
     readonly chooseLabel = input<string>();
 
