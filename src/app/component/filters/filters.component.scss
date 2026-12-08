@@ -10,18 +10,16 @@
 
 .filters {
   margin-top: 0.6rem;
-  display: flex;
-  flex-direction: column;
+  @include mixins.flex-column;
   row-gap: 1rem;
   padding: 0.6rem;
-  background-color: colors.$light-background;
+  background-color: colors.$grey-light;
   width: 18vw;
-  @include mixins.rounded-border-and-shadow;
+  @include mixins.rounded-shadow-border;
 }
 
 .date-range {
-  display: flex;
-  flex-direction: column;
+  @include mixins.flex-column;
   gap: 0.4rem;
 }
 

@@ -1,5 +1,23 @@
-@mixin rounded-border-and-shadow {
+@use "colors";
+
+$rounded-border-radius: 4px;
+@mixin rounded-shadow-border {
   box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.3);
-  border-radius: 6px;
-  border-inline-start: 1px solid rgb(226, 232, 240);
+  @include rounded-border();
+}
+
+@mixin rounded-border {
+  border: 1px solid colors.$border-color-default;
+  border-radius: $rounded-border-radius;
+}
+
+@mixin flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
 }

@@ -1,13 +1,9 @@
 import {ChangeDetectionStrategy, Component, input} from "@angular/core";
-import {ButtonDirective} from "primeng/button";
 
 @Component({
     selector: "ds-button",
     templateUrl: "./ds-button.component.html",
     styleUrl: "./ds-button.component.scss",
-    imports: [
-        ButtonDirective,
-    ],
     changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class DsButtonComponent {

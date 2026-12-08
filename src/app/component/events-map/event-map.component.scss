@@ -1,3 +1,5 @@
+@use "mixins";
+
 .events-map {
   height: 100Vh;
 
@@ -7,8 +9,7 @@
       left: auto;
       bottom: 4rem;
       top: auto;
-      display: flex;
-      flex-direction: column;
+      @include mixins.flex-column;
       row-gap: 0.2rem;
 
       button {

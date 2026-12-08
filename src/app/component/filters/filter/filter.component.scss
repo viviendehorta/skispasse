@@ -1,14 +1,14 @@
 @use "colors";
+@use "mixins";
 
 .filter {
-  display: flex;
-  flex-direction: column;
+  @include mixins.flex-column;
 }
 
 .filter-title {
   margin: 0 0 .4rem;
-  border: 1px solid colors.$medium-background;
-  background: colors.$medium-background;
+  @include mixins.rounded-border;
+  background: colors.$grey-medium;
   padding: 0.2rem 0.4rem;
   border-radius: 6px;
 }

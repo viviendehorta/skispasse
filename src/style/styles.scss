@@ -1,3 +1,5 @@
+@use "colors";
+@use "mixins";
 @import "../../node_modules/primeicons/primeicons.css";
 @import "../../node_modules/@videogular/ngx-videogular/fonts/videogular.css";
 
@@ -12,7 +14,7 @@ html {
     margin: 0;
     overflow: hidden;
     font-size: $default-font-size;
-    color: #2C2D2D;
+    color: colors.$text-color-default;
 
     p {
       margin: 0;
@@ -22,6 +24,17 @@ html {
     h2, h3, h4 {
       margin: 0.2rem 0;
       font-weight: normal;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 15px;
+      padding-block: 0.4rem;
+      padding-inline: 0.6rem;
+    }
+
+    button {
+      font-family: inherit;
     }
 
     form {
@@ -37,9 +50,8 @@ html {
       }
 
       .action-bar {
-        display: flex;
+        @include mixins.flex-row;
         justify-content: end;
-        align-items: center;
       }
     }
   }

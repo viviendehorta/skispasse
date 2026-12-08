@@ -1,9 +1,20 @@
+@use "colors";
+@use "mixins";
+
 :host {
   display: contents;
 }
 
-.p-button {
+button {
+  $button-color: #444444;
   font-size: 14px;
-  padding-block: 0.4rem;
-  border-radius: 4px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid $button-color;
+  border-radius: mixins.$rounded-border-radius;
+  background-color: $button-color;
+  color: white;
+
+  &:hover {
+    background-color: #222;
+  }
 }

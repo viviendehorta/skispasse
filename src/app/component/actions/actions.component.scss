@@ -1,3 +1,5 @@
+@use "mixins";
+
 :host {
   position: absolute;
   top: 1rem;
@@ -5,8 +7,7 @@
 
   .actions {
     background-color: transparent;
-    display: flex;
-    align-items: center;
+    @include mixins.flex-row;
     column-gap: 1rem;
   }
 }

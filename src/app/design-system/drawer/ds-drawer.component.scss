@@ -8,15 +8,12 @@
   transform: translate(-50%, -50%);
   max-height: 90vh;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
+  @include mixins.flex-column;
   align-items: end;
-  background-color: colors.$light-background;
-  border-radius: 6px;
-  border-inline-start: 1px solid var(--p-overlay-modal-border-color);
-  @include mixins.rounded-border-and-shadow;
+  background-color: colors.$grey-light;
+  @include mixins.rounded-shadow-border;
 
-  .close-button ::ng-deep .p-button {
+  .close-button ::ng-deep button {
     padding: 8px;
     background-color: transparent;
     width: unset;

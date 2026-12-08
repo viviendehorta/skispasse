@@ -1,7 +1,8 @@
+@use "mixins";
+
 .event-detail {
   height: 100%;
-  display: flex;
-  flex-direction: column;
+  @include mixins.flex-column;
   padding: 0 1rem;
 
   .media-view {
@@ -14,7 +15,7 @@
       max-height: 80vh;
       width: auto;
       height: auto;
-      border-radius: 4px;
+      border-radius: mixins.$rounded-border-radius;
     }
   }
 
@@ -26,22 +27,6 @@
       .title {
         font-weight: 500;
         font-size: 16px;
-        //color: #24262b;
-      }
-
-      .city {
-        //font-weight: 500;
-        //color: #374151;
-      }
-
-      .country {
-        //font-weight: 500;
-        //color: #374151;
-      }
-
-      .event-date {
-        //font-weight: 500;
-        //color: #374151;
       }
     }
   }
