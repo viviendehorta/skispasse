@@ -13,20 +13,22 @@
   background-color: colors.$grey-light;
   @include mixins.rounded-shadow-border;
 
-  .close-button ::ng-deep button {
-    padding: 8px;
-    background-color: transparent;
-    width: unset;
-    color: #777;
-    border: none;
-
-    .pi {
-      font-size: 18px;
-    }
-
-    &:hover {
+  .close-button {
+    ::ng-deep button {
+      padding: 8px;
       background-color: transparent;
-      color: #111;
+      width: unset;
+      color: #777;
+      border: none;
+
+      .pi {
+        font-size: 18px;
+      }
+
+      &:hover {
+        background-color: transparent;
+        color: #111;
+      }
     }
   }
 }

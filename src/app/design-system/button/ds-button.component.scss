@@ -14,6 +14,7 @@ button {
   border-radius: mixins.$rounded-border-radius;
   background-color: $button-color;
   color: white;
+  cursor: pointer;
 
   &:hover {
     background-color: #222;
