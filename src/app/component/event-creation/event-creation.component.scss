@@ -10,41 +10,36 @@
     @include mixins.flex-column;
     row-gap: 0.6rem;
 
-    .field {
+    .controls {
+      @include mixins.flex-row;
+      column-gap: 0.6rem;
+    }
+
+    .control-group {
+      flex: 1;
       @include mixins.flex-column;
-      row-gap: 4px;
     }
 
-    .city-country {
-      display: flex;
-
-      .city {
-        width: 50%;
-        padding-right: $horizontal-field-margin;
-      }
-
-      .country {
-        width: 50%;
-        padding-left: $horizontal-field-margin;
-      }
+    .control-group-1 {
     }
 
-    .category-latitude-longitude {
-      display: flex;
+    .control-group-2 {
+    }
 
-      .category {
-        width: 50%;
-        padding-right: $horizontal-field-margin;
+    .field {
+      @include mixins.flex-row;
+      column-gap: 0.6rem;
+      padding-block: 0.2rem;
+
+      label {
+        @include mixins.rounded-border;
+        background: #ddd;
+        padding: 0.2rem 0.6rem;
+        width: 8rem;
       }
 
-      .latitude {
-        width: 25%;
-        padding-inline: $horizontal-field-margin;
-      }
-
-      .longitude {
-        width: 25%;
-        padding-left: $horizontal-field-margin;
+      ds-input-text, ds-select {
+        flex: 1;
       }
     }
 

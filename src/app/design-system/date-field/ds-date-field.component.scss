@@ -15,4 +15,6 @@ input {
   @include mixins.rounded-border;
   color: colors.$text-color-default;
   background: colors.$grey-light;
+  padding-block: 0.3rem;
+  padding-inline: 0.6rem;
 }

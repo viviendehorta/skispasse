@@ -25,6 +25,7 @@ Pas de mixins SCSS ni de fichiers SCSS partagés (tokens, surcharges, thème) : 
 - Police et couleurs : toujours réutiliser les variables de base du projet. En cas de doute, ne pas en définir.
 - Variables Sass dans les composants uniquement si c'est vraiment pertinent.
 - Sélecteurs : s'appuyer au maximum sur les classes du projet, jamais sur les classes d'une librairie graphique (PrimeNg : `.p-*`, etc.).
+- Tailles : ne jamais surcharger les tailles par défaut (height, width, min-*, max-*…) sans demander validation.
 - Décoration : aucune décoration (box-shadow, border, border-radius, outline, background, transition, etc.) sauf demande explicite.
 - Titres : h2, h3 et h4 ont `font-weight: normal` par défaut dans toute l'application (défini globalement dans src/style/styles.scss) pour ne pas hériter du gras du navigateur.
 - Pour les noms de classe css, applique ces règles :

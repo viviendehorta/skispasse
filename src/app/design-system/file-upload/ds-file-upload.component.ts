@@ -1,5 +1,6 @@
 import {ChangeDetectionStrategy, Component, input, output} from "@angular/core";
 import {FileSelectEvent, FileUpload} from "primeng/fileupload";
+import {DsButtonComponent} from "../button/ds-button.component";
 
 @Component({
     selector: "ds-file-upload",
@@ -7,6 +8,7 @@ import {FileSelectEvent, FileUpload} from "primeng/fileupload";
     styleUrl: "./ds-file-upload.component.scss",
     imports: [
         FileUpload,
+        DsButtonComponent,
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
 })

@@ -7,4 +7,7 @@
         [showUploadButton]="false"
         [chooseLabel]="chooseLabel()"
         (onSelect)="onSelect($event)">
+    <ng-template #header let-chooseCallback="chooseCallback">
+        <ds-button icon="pi pi-plus" [label]="chooseLabel()" (click)="chooseCallback()"></ds-button>
+    </ng-template>
 </p-fileupload>

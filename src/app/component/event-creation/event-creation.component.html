@@ -1,57 +1,67 @@
 <div class="event-creation">
     <form [formGroup]="eventCreationForm" (submit)="onSubmit()">
-        <!--title-->
-        <div class="field">
-            <label [for]="titleInput">Titre</label>
-            <ds-input-text #titleInput [control]="titleControl"></ds-input-text>
-        </div>
+        <section class="controls">
+            <section class="control-group control-group-1">
 
-        <div class="city-country">
-            <!--city-->
-            <div class="city field">
-                <label [for]="cityInput">Ville</label>
-                <ds-input-text #cityInput [control]="cityControl"></ds-input-text>
-            </div>
-            <!--country-->
-            <div class="country field">
-                <label [for]="countryInput">Pays</label>
-                <ds-select #countryInput
-                           [control]="countryControl"
-                           [options]="countryOptions()">
-                </ds-select>
-            </div>
-        </div>
+                <!--title-->
+                <div class="field">
+                    <label [for]="titleInput">Titre</label>
+                    <ds-input-text #titleInput [control]="titleControl"></ds-input-text>
+                </div>
 
-        <div class="category-latitude-longitude">
-            <!--category-->
-            <div class="category field">
-                <label [for]="categoryInput">Catégorie</label>
-                <ds-select #categoryInput
-                           [control]="categoryControl"
-                           [options]="categoryOptions()">
-                </ds-select>
-            </div>
+                <!--category-->
+                <div class="category field">
+                    <label [for]="categoryInput">Catégorie</label>
+                    <ds-select #categoryInput
+                               [control]="categoryControl"
+                               [options]="categoryOptions()">
+                    </ds-select>
+                </div>
 
-            <!--latitude-->
-            <div class="latitude field">
-                <label [for]="latitudeInput">Latitude</label>
-                <ds-input-text #latitudeInput [control]="latitudeControl"></ds-input-text>
-            </div>
+                <!--media file-->
+                <ds-file-upload
+                        class="file-upload"
+                        [accept]="acceptedMediaContentTypes()"
+                        [maxFileSize]="100000000"
+                        chooseLabel="Sélectionner le fichier média"
+                        (fileSelected)="onSelect($event)">
+                </ds-file-upload>
+            </section>
 
-            <!--longitude-->
-            <div class="longitude field">
-                <label [for]="longitudeInput">Longitude</label>
-                <ds-input-text #longitudeInput [control]="longitudeControl"></ds-input-text>
-            </div>
-        </div>
+            <section class="control-group control-group-2">
 
-        <ds-file-upload
-                class="file-upload"
-                [accept]="acceptedMediaContentTypes()"
-                [maxFileSize]="100000000"
-                chooseLabel="Sélectionner le fichier média"
-                (fileSelected)="onSelect($event)">
-        </ds-file-upload>
+                <!--city-->
+                <div class="city field">
+                    <label [for]="cityInput">Ville</label>
+                    <ds-input-text #cityInput [control]="cityControl"></ds-input-text>
+                </div>
+
+                <!--country-->
+                <div class="country field">
+                    <label [for]="countryInput">Pays</label>
+                    <ds-select #countryInput
+                               [control]="countryControl"
+                               [options]="countryOptions()">
+                    </ds-select>
+                </div>
+
+                <!--location coordinates-->
+                <section class="location-coordinates">
+
+                    <!--latitude-->
+                    <div class="latitude field">
+                        <label [for]="latitudeInput">Latitude</label>
+                        <ds-input-text #latitudeInput [control]="latitudeControl"></ds-input-text>
+                    </div>
+
+                    <!--longitude-->
+                    <div class="longitude field">
+                        <label [for]="longitudeInput">Longitude</label>
+                        <ds-input-text #longitudeInput [control]="longitudeControl"></ds-input-text>
+                    </div>
+                </section>
+            </section>
+        </section>
 
         <div class="action-bar">
             <ds-button type="submit" label="Valider" [disabled]="isEventCreationPending()"></ds-button>
