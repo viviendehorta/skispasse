@@ -1,6 +1,5 @@
 import {Routes} from '@angular/router';
 import {EventCreationComponent} from "./component/event-creation/event-creation.component";
-import {EventDetailComponent} from "./component/event-detail/event-detail.component";
 
 export const routes: Routes = [
     {
@@ -9,7 +8,7 @@ export const routes: Routes = [
     },
     {
         path: "event-detail/:eventId",
-        component: EventDetailComponent,
+        children: [],
     },
     {
         path: "**",

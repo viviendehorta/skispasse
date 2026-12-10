@@ -157,6 +157,15 @@ export const appFeature = createFeature({
             selectUrl,
             (url): boolean => !!url && url !== "/"
         ),
+        selectIsEventDetailOpen: createSelector(
+            selectRouteParam("eventId"),
+            (eventId): boolean => !!eventId
+        ),
+        selectIsDialogOpen: createSelector(
+            selectUrl,
+            selectRouteParam("eventId"),
+            (url, eventId): boolean => !!url && url !== "/" && !eventId
+        ),
         selectFilteredEvents: createSelector(
             selectEvents,
             selectCountryCodeFilter,

@@ -1,0 +1,36 @@
+@use "colors";
+@use "mixins";
+
+.dialog {
+  padding: 0;
+  background-color: colors.$grey-light;
+  @include mixins.rounded-shadow-border;
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+
+  .content {
+    @include mixins.flex-column;
+    align-items: end;
+  }
+
+  .close-button {
+    ::ng-deep button {
+      padding: 8px;
+      background-color: transparent;
+      width: unset;
+      color: #777;
+      border: none;
+
+      .pi {
+        font-size: 18px;
+      }
+
+      &:hover {
+        background-color: transparent;
+        color: #111;
+      }
+    }
+  }
+}

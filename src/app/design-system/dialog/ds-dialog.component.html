@@ -1,0 +1,6 @@
+<dialog #dialog class="dialog" (cancel)="preventClosing($event)">
+    <div class="content">
+        <ds-button title="Fermer" icon="pi pi-times" class="close-button" (click)="closed.emit()"></ds-button>
+        <ng-content></ng-content>
+    </div>
+</dialog>
