@@ -1,0 +1,17 @@
+@use "mixins";
+
+:host {
+  @include mixins.flex-column;
+  min-height: 0;
+}
+
+vg-player {
+  min-height: 0;
+}
+
+video {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(90vh - 6.4rem);
+}

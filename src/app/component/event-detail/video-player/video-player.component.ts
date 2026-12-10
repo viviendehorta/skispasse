@@ -7,6 +7,7 @@ import {VgOverlayPlayModule} from "@videogular/ngx-videogular/overlay-play";
 @Component({
     selector: "sk-video-player",
     templateUrl: "./video-player.component.html",
+    styleUrl: "./video-player.component.scss",
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         VgCoreModule,

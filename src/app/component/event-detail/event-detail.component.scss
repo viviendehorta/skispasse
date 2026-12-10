@@ -1,26 +1,30 @@
 @use "mixins";
 
-.event-detail {
-  height: 100%;
+:host {
   @include mixins.flex-column;
+  min-height: 0;
+}
+
+.event-detail {
+  @include mixins.flex-column;
+  min-height: 0;
   padding: 0 1rem;
 
   .media-view {
-    flex: 1;
-    overflow: auto;
+    @include mixins.flex-column;
+    align-items: center;
+    min-height: 0;
 
     img.event-image {
-      display: block;
-      max-width: 80vw;
-      max-height: 80vh;
-      width: auto;
-      height: auto;
+      min-height: 0;
+      max-width: 100%;
+      max-height: calc(90vh - 6.4rem);
+      object-fit: contain;
       border-radius: mixins.$rounded-border-radius;
     }
   }
 
   .info {
-    min-height: 0;
     padding-block: 0.4rem;
 
     .info-group {
