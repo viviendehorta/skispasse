@@ -7,7 +7,7 @@ import {ToastMessageService} from "../../design-system/toast/toast-message.servi
 import {EventInfo} from "../../model/event-info.model";
 
 @Component({
-    selector: 'actions',
+    selector: 'sk-actions',
     imports: [
         DsButtonComponent
     ],

@@ -8,7 +8,7 @@ import {FiltersComponent} from "./component/filters/filters.component";
 import {appActions, appFeature} from "./core/app-store";
 import {DsDialogComponent} from "./design-system/dialog/ds-dialog.component";
 import {DsDrawerComponent} from "./design-system/drawer/ds-drawer.component";
-import {DsPanelComponent} from "./design-system/panel/ds-panel.component";
+import {FloatingPanelComponent} from "./component/floating-panel/floating-panel.component";
 import {DsToastComponent} from "./design-system/toast/ds-toast.component";
 
 @Component({
@@ -20,7 +20,7 @@ import {DsToastComponent} from "./design-system/toast/ds-toast.component";
         RouterOutlet,
         DsDialogComponent,
         DsDrawerComponent,
-        DsPanelComponent,
+        FloatingPanelComponent,
         DsToastComponent,
         ActionsComponent,
         FiltersComponent,
