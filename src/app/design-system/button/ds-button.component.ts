@@ -9,6 +9,6 @@ import {ChangeDetectionStrategy, Component, input} from "@angular/core";
 export class DsButtonComponent {
     readonly type = input<"button" | "submit">("button");
     readonly disabled = input<boolean>(false);
-    readonly icon = input<"pi pi-plus" | "pi pi-file-export" | "pi pi-times" | "pi pi-filter">();
+    readonly icon = input<string>();
     readonly label = input<string>();
 }

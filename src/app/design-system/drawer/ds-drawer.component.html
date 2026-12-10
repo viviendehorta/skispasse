@@ -1,6 +1,11 @@
-<ds-button [icon]="toggleIcon()" [title]="label()" (click)="toggle()"></ds-button>
 @if (isOpen()) {
-    <div class="content">
+    <div class="drawer">
+        <header class="header">
+            <h2 class="title">{{ label() }}</h2>
+            <ds-button title="Fermer" icon="pi pi-times" class="close-button" (click)="close()"></ds-button>
+        </header>
         <ng-content></ng-content>
     </div>
+} @else {
+    <ds-button [icon]="icon()" [title]="label()" (click)="open()"></ds-button>
 }

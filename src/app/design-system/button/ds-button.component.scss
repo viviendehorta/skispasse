@@ -6,7 +6,7 @@
 }
 
 button {
-  $button-color: #444444;
+  $button-color: colors.$grey-dark;
   font-size: 15px;
   font-weight: 500;
   padding: 0.4rem 0.8rem;
