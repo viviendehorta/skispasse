@@ -1,0 +1,17 @@
+@use "colors";
+@use "mixins";
+
+:host {
+  position: absolute;
+  top: 1rem;
+  left: 0.6rem;
+  @include mixins.flex-column;
+  align-items: start;
+  gap: 0.6rem;
+}
+
+.content {
+  padding: 0.6rem;
+  background-color: colors.$grey-light;
+  @include mixins.rounded-shadow-border;
+}

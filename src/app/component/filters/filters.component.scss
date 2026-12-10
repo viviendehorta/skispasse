@@ -1,21 +1,9 @@
-@use "colors";
 @use "mixins";
 
-:host {
-  position: absolute;
-  top: 1rem;
-  left: 0.6rem;
-  align-items: start;
-}
-
 .filters {
-  margin-top: 0.6rem;
   @include mixins.flex-column;
   row-gap: 1rem;
-  padding: 0.6rem;
-  background-color: colors.$grey-light;
   width: 18vw;
-  @include mixins.rounded-shadow-border;
 }
 
 .date-range {

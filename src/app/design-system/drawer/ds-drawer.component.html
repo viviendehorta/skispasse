@@ -1,0 +1,6 @@
+<ds-button [icon]="toggleIcon()" [title]="label()" (click)="toggle()"></ds-button>
+@if (isOpen()) {
+    <div class="content">
+        <ng-content></ng-content>
+    </div>
+}

@@ -1,23 +1,18 @@
-<div class="filters-toggle-btn">
-    <ds-button icon="pi pi-filter" label="Filtres" (click)="toggle()"></ds-button>
+<div class="filters">
+    <sk-filter class="filter-countries" label="Pays">
+        <ds-checkbox-list [options]="countryOptions()"
+                              (checkedValuesChange)="filterByCountries($event)">
+        </ds-checkbox-list>
+    </sk-filter>
+    <sk-filter label="Catégories">
+        <ds-checkbox-list [options]="categoryOptions()"
+                          (checkedValuesChange)="filterByCategories($event)">
+        </ds-checkbox-list>
+    </sk-filter>
+    <sk-filter label="Dates">
+        <div class="date-range">
+            <ds-date-field label="Début" [value]="startDate()" [max]="endDate()" (valueChange)="filterByStartDate($event)"></ds-date-field>
+            <ds-date-field label="Fin" [value]="endDate()" [min]="startDate()" (valueChange)="filterByEndDate($event)"></ds-date-field>
+        </div>
+    </sk-filter>
 </div>
-@if (isOpen()) {
-    <div class="filters">
-        <sk-filter class="filter-countries" label="Pays">
-            <ds-checkbox-list [options]="countryOptions()"
-                                  (checkedValuesChange)="filterByCountries($event)">
-            </ds-checkbox-list>
-        </sk-filter>
-        <sk-filter label="Catégories">
-            <ds-checkbox-list [options]="categoryOptions()"
-                              (checkedValuesChange)="filterByCategories($event)">
-            </ds-checkbox-list>
-        </sk-filter>
-        <sk-filter label="Dates">
-            <div class="date-range">
-                <ds-date-field label="Début" [value]="startDate()" [max]="endDate()" (valueChange)="filterByStartDate($event)"></ds-date-field>
-                <ds-date-field label="Fin" [value]="endDate()" [min]="startDate()" (valueChange)="filterByEndDate($event)"></ds-date-field>
-            </div>
-        </sk-filter>
-    </div>
-}

@@ -2,7 +2,9 @@
     <sk-events-map></sk-events-map>
     <ds-toast class="message-toast"></ds-toast>
     <actions></actions>
-    <sk-filters></sk-filters>
+    <ds-drawer icon="pi pi-filter" label="Filtres">
+        <sk-filters></sk-filters>
+    </ds-drawer>
     <ds-panel [visible]="isContentPanelOpen()" (closed)="onCloseContentPanel()">
         <router-outlet></router-outlet>
     </ds-panel>
