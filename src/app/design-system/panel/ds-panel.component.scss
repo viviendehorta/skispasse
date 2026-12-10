@@ -1,5 +1,6 @@
 @use "colors";
 @use "mixins";
+@use "variables";
 
 .panel {
   position: absolute;
@@ -7,8 +8,8 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: max-content;
-  max-width: 80vw;
-  max-height: 90vh;
+  max-width: variables.$floating-panel-max-width;
+  max-height: variables.$floating-panel-max-height;
   @include mixins.flex-column;
   align-items: end;
   background-color: colors.$grey-light;
@@ -16,6 +17,7 @@
 
   .close-button {
     ::ng-deep button {
+      height: variables.$floating-panel-header-height;
       padding: 8px;
       background-color: transparent;
       width: unset;

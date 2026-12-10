@@ -3,7 +3,8 @@ import {DatePipe} from "@angular/common";
 import {Store} from "@ngrx/store";
 import {appFeature} from "../../core/app-store";
 import {EventDetail} from "../../model/event-detail.model";
-import {VideoPlayerComponent} from "./video-player/video-player.component";
+import {DsPhotoComponent} from "../../design-system/photo/ds-photo.component";
+import {DsVideoComponent} from "../../design-system/video/ds-video.component";
 
 @Component({
     selector: "sk-event-detail",
@@ -11,7 +12,8 @@ import {VideoPlayerComponent} from "./video-player/video-player.component";
     templateUrl: "./event-detail.component.html",
     imports: [
         DatePipe,
-        VideoPlayerComponent,
+        DsPhotoComponent,
+        DsVideoComponent,
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
     providers: []

@@ -2,13 +2,10 @@
   <div class="event-detail">
     <div class="media-view">
       @if (displayedMediaType() === 'VIDEO') {
-        <sk-video-player videoUrl="{{eventDetail.media.url}}"></sk-video-player>
+        <ds-video class="media" [url]="eventDetail.media.url"></ds-video>
       }
       @if (displayedMediaType() === 'PHOTO') {
-        <img
-          class="event-image"
-          src="{{eventDetail.media.url}}"
-          alt="Image of event"/>
+        <ds-photo class="media" [url]="eventDetail.media.url" alt="Image of event"></ds-photo>
       }
     </div>
     <div class="info">

@@ -1,11 +1,11 @@
 @use "colors";
 @use "mixins";
+@use "variables";
 @import "../../node_modules/primeicons/primeicons.css";
 @import "../../node_modules/@videogular/ngx-videogular/fonts/videogular.css";
 
 //layout styles
 html {
-  $default-font-size: 14px;
   font-family: "Work Sans", "Liberation Sans", sans-serif;
   height: 100vh;
 
@@ -13,7 +13,7 @@ html {
     height: 100vh;
     margin: 0;
     overflow: hidden;
-    font-size: $default-font-size;
+    font-size: variables.$default-font-size;
     color: colors.$text-color-default;
 
     p {

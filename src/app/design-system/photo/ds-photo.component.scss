@@ -1,0 +1,13 @@
+@use "mixins";
+
+:host {
+  @include mixins.flex-column;
+}
+
+img {
+  min-height: 0;
+  max-width: 100%;
+  max-height: inherit;
+  object-fit: contain;
+  border-radius: mixins.$rounded-border-radius;
+}

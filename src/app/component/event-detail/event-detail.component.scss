@@ -1,4 +1,7 @@
 @use "mixins";
+@use "variables";
+
+$info-height: 3.6rem;
 
 :host {
   @include mixins.flex-column;
@@ -15,19 +18,24 @@
     align-items: center;
     min-height: 0;
 
-    img.event-image {
+    .media {
       min-height: 0;
       max-width: 100%;
-      max-height: calc(90vh - 6.4rem);
-      object-fit: contain;
-      border-radius: mixins.$rounded-border-radius;
+      max-height: calc(variables.$floating-panel-max-height - variables.$floating-panel-header-height - $info-height);
     }
   }
 
   .info {
+    box-sizing: border-box;
+    height: $info-height;
     padding-block: 0.4rem;
+    contain: inline-size;
 
     .info-group {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
       .title {
         font-weight: 500;
         font-size: 16px;

@@ -1,13 +1,13 @@
-import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
+import {ChangeDetectionStrategy, Component, input} from '@angular/core';
 import {VgBufferingModule} from "@videogular/ngx-videogular/buffering";
 import {VgControlsModule} from "@videogular/ngx-videogular/controls";
 import {VgCoreModule} from "@videogular/ngx-videogular/core";
 import {VgOverlayPlayModule} from "@videogular/ngx-videogular/overlay-play";
 
 @Component({
-    selector: "sk-video-player",
-    templateUrl: "./video-player.component.html",
-    styleUrl: "./video-player.component.scss",
+    selector: "ds-video",
+    templateUrl: "./ds-video.component.html",
+    styleUrl: "./ds-video.component.scss",
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         VgCoreModule,
@@ -16,7 +16,6 @@ import {VgOverlayPlayModule} from "@videogular/ngx-videogular/overlay-play";
         VgControlsModule,
     ]
 })
-export class VideoPlayerComponent {
-
-    @Input() videoUrl: string;
+export class DsVideoComponent {
+    readonly url = input.required<string>();
 }

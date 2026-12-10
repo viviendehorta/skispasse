@@ -18,7 +18,8 @@ Ces règles s'appliquent à tout CSS/SCSS écrit ou modifié, pas seulement à l
 
 Pas de mixins SCSS ni de fichiers SCSS partagés (tokens, surcharges, thème) : les styles d'un composant sont entièrement dans son propre fichier .scss, quitte à dupliquer. Seules exceptions :
 - la palette de couleurs src/style/colors.scss, importée dans un composant avec `@use 'colors';` ;
-- les mixins de src/style/mixins.scss (par exemple `small-shadow`), importés avec `@use 'mixins';` et appelés avec `@include mixins.xxx;`. On n'y ajoute un mixin qu'après validation.
+- les mixins de src/style/mixins.scss (par exemple `small-shadow`), importés avec `@use 'mixins';` et appelés avec `@include mixins.xxx;`. On n'y ajoute un mixin qu'après validation ;
+- les variables de src/style/variables.scss, pour les valeurs partagées par plusieurs composants (par exemple `$floating-panel-max-height`), importées avec `@use 'variables';` et utilisées avec `variables.$xxx`. On n'y ajoute une variable qu'après validation.
 
 - Positionnement : `display: block` par défaut, `display: flex` seulement s'il faut espacer ou aligner les blocs enfants. Le positionnement absolu est une exception : demander validation avant de l'utiliser.
 - Espacements : en priorité `gap` (flex), puis `padding`, puis `margin`, en `rem` avec une décimale toujours paire (0.2rem, 0.4rem, 1.6rem…), sauf cas exceptionnel.
