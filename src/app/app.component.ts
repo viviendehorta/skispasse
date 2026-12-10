@@ -5,7 +5,7 @@ import {ActionsComponent} from "./component/actions/actions.component";
 import {EventMapComponent} from "./component/events-map/event-map.component";
 import {FiltersComponent} from "./component/filters/filters.component";
 import {appActions, appFeature} from "./core/app-store";
-import {DsDrawerComponent} from "./design-system/drawer/ds-drawer.component";
+import {DsPanelComponent} from "./design-system/panel/ds-panel.component";
 import {DsToastComponent} from "./design-system/toast/ds-toast.component";
 
 @Component({
@@ -15,7 +15,7 @@ import {DsToastComponent} from "./design-system/toast/ds-toast.component";
     imports: [
         EventMapComponent,
         RouterOutlet,
-        DsDrawerComponent,
+        DsPanelComponent,
         DsToastComponent,
         ActionsComponent,
         FiltersComponent,

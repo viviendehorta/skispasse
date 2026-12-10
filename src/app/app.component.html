@@ -3,7 +3,7 @@
     <ds-toast class="message-toast"></ds-toast>
     <actions></actions>
     <sk-filters></sk-filters>
-    <ds-drawer [visible]="isContentPanelOpen()" (closed)="onCloseContentPanel()">
+    <ds-panel [visible]="isContentPanelOpen()" (closed)="onCloseContentPanel()">
         <router-outlet></router-outlet>
-    </ds-drawer>
+    </ds-panel>
 </div>
