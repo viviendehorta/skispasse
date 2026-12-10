@@ -41,3 +41,10 @@ Les composants du design system sont des composants (<ds-xxx>), pas des directiv
 Les types des inputs des composants du design system sont restreints aux valeurs réellement utilisées dans l'application ; on les élargit au besoin.
 
 Un composant du design system n'utilise PrimeNg que si PrimeNg apporte un vrai bénéfice ; sinon il utilise un élément HTML natif (par exemple ds-select et ds-input-text).
+
+Les composants suivent l'atomic design, sans arborescence par niveau : ils sont classés dans src/app/atomic-design-levels.ts (atoms, molecules, organisms), par le chemin de leur dossier depuis src/app (par exemple `design-system/button`, `component/filters`). Tout nouveau composant du design system y est ajouté, et son niveau est validé avant ; un composant de src/app/component/ peut y être classé comme organisme. Les tests d'architecture (src/arch/atomic-design.arch.spec.ts) vérifient que :
+- un atome n'utilise aucun autre composant ;
+- une molécule n'utilise que des atomes ;
+- un organisme n'utilise que des atomes et des molécules.
+
+Les composants composés pour l'application (organismes métier, conteneurs comme sk-floating-panel ou sk-modal) vont dans src/app/component/ et non dans le design system.

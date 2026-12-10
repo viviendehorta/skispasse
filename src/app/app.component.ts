@@ -6,8 +6,8 @@ import {EventDetailComponent} from "./component/event-detail/event-detail.compon
 import {EventMapComponent} from "./component/events-map/event-map.component";
 import {FiltersComponent} from "./component/filters/filters.component";
 import {appActions, appFeature} from "./core/app-store";
-import {DsDialogComponent} from "./design-system/dialog/ds-dialog.component";
-import {DsDrawerComponent} from "./design-system/drawer/ds-drawer.component";
+import {ModalComponent} from "./component/modal/modal.component";
+import {DsLeftDrawerComponent} from "./design-system/left-drawer/ds-left-drawer.component";
 import {FloatingPanelComponent} from "./component/floating-panel/floating-panel.component";
 import {DsToastComponent} from "./design-system/toast/ds-toast.component";
 
@@ -18,8 +18,8 @@ import {DsToastComponent} from "./design-system/toast/ds-toast.component";
     imports: [
         EventMapComponent,
         RouterOutlet,
-        DsDialogComponent,
-        DsDrawerComponent,
+        ModalComponent,
+        DsLeftDrawerComponent,
         FloatingPanelComponent,
         DsToastComponent,
         ActionsComponent,
@@ -38,7 +38,7 @@ export class AppComponent implements OnInit {
         this.appStore.dispatch(appActions.loadMediaTypes());
     }
 
-    protected closeContent() {
+    protected goToHomePage() {
         this.router.navigate([""]);
     }
 }

@@ -1,16 +1,16 @@
 import {ChangeDetectionStrategy, Component, effect, ElementRef, input, output, viewChild} from "@angular/core";
-import {DsButtonComponent} from "../button/ds-button.component";
+import {DsButtonComponent} from "../../design-system/button/ds-button.component";
 
 @Component({
-    selector: "ds-dialog",
-    templateUrl: "./ds-dialog.component.html",
-    styleUrl: "./ds-dialog.component.scss",
+    selector: "sk-modal",
+    templateUrl: "./modal.component.html",
+    styleUrl: "./modal.component.scss",
     imports: [
         DsButtonComponent,
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class DsDialogComponent {
+export class ModalComponent {
     readonly visible = input<boolean>(false);
 
     readonly closed = output<void>();
